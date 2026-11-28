@@ -120,3 +120,12 @@ alt text above.
 3. `scripts/publish-assets.mjs` exports the AVIF and WebP variants at 1x, 2x and
    3x sizes and builds the Open Graph card.
 4. `scripts/audit.mjs` checks that every image referenced by a page exists.
+
+### Fair Turns
+
+- `public/turns/ribbon.webp`: generated 3D translucent glass ribbons with
+  lilac, peach and periwinkle highlights, framing an open centre for the headline.
+- `public/turns/mark.webp`: generated four-sector sculptural glass wheel mark,
+  optimised for the header and favicon.
+- The interactive wheel is rendered from the roster as SVG so its segments,
+  labels and pointer reflect the actual live rotation.

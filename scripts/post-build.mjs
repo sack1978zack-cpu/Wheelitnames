@@ -108,6 +108,7 @@ if (existsSync(appHtml) && existsSync(swFile)) {
 const urls = [
   ['/', '1.0', 'weekly'],
   ['/app/', '0.9', 'weekly'],
+  ['/fair-turns/', '0.9', 'weekly'],
   ['/guides/', '0.9', 'weekly'],
   ...guides.map((g) => [`/guides/${g.slug}/`, '0.8', 'monthly']),
   ['/about', '0.4', 'yearly'],

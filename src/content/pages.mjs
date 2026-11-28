@@ -13,7 +13,9 @@ const homeBody = `
       <p class="eyebrow">Free · No account · Works offline</p>
       <h1 style="font-size:clamp(34px,7vw,52px);margin:8px 0 16px">Never blank on a name again.</h1>
       <p style="font-size:19px;max-width:44ch">A free, private notebook for the people you meet. Nothing leaves your phone.</p>
+      <p>New: <strong>Fair Turns</strong>, a rotation wheel for recurring jobs. Everyone gets a turn before anyone repeats.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn btn-primary" href="/fair-turns/">Try Fair Turns</a>
         ${appButton()}
         <a class="btn btn-secondary" href="/guides/how-to-remember-names">Read the name guide</a>
       </div>
@@ -159,6 +161,7 @@ const privacyBody = `
     <p>Everything you put into Wheel It Names stays in your own browser on your own device. There is no account, no server database and no upload. I cannot see your notes, and neither can anyone else unless they have access to your device.</p>
     <h3>What is stored, and where</h3>
     <p>Names, places, details, groups, pronunciation notes, notes, dates and optional photos are stored in IndexedDB in your browser. Settings such as theme and whether haptics are on are stored separately, also in the browser. A small local preference records your cookie choice for this site.</p>
+    <p>Fair Turns stores your rotation name, participant list and pick history in localStorage on this browser. It does not upload them or load advertising. Use Clear saved rotation on the tool page to remove the saved data.</p>
     <p>Nothing in the app is sent over the network other than the files needed to load the app itself.</p>
     <h3>Photos</h3>
     <p>If you add a photo, it is resized to 640 pixels on the long edge and stored on your device as part of the person's record. It is never uploaded.</p>
@@ -186,6 +189,7 @@ const cookiesBody = `
     <p class="small">Last updated <time datetime="${UPDATED_ISO}">${UPDATED}</time>.</p>
     <h3>What the app stores</h3>
     <p>The app stores your people and settings in IndexedDB and a cookie choice in localStorage. Neither is a tracking cookie, and neither leaves your device.</p>
+    <p>Fair Turns uses localStorage to remember your current rotation and pick history. You can clear it from the tool at any time.</p>
     <h3>Advertising cookies on content pages</h3>
     <p>If advertising is enabled on guide pages, Google AdSense may set cookies or use local storage to serve and measure adverts. Those scripts load only after you press Accept in the banner. When adverts are not configured, no advertising script loads at all.</p>
     <h3>Your choices</h3>

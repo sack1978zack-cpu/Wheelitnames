@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Share recurring chores, meeting roles and club jobs fairly. Spin through everyone once per round, with no account and no uploads.">
+  <link rel="canonical" href="https://wheelitnames.co.uk/fair-turns/">
+  <title>Fair Turns – Rotation Wheel | Wheel It Names</title>
+  <link rel="icon" href="/turns/mark.webp" type="image/webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Fair Turns","url":"https://wheelitnames.co.uk/fair-turns/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
+  <script type="module" src="/src/turns.ts"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/turns/mark.webp" width="36" height="36" alt=""> Wheel It Names</a><nav aria-label="Main"><a href="#how">How it works</a><a href="/app/">Name notebook</a></nav></header>
+<main>
+  <section class="intro"><span class="tag">◆ THE FAIR ROTATION WHEEL</span><h1>Everyone gets <em>a turn.</em></h1><p>Share the chores, meeting roles and little jobs. Spin for the next person, without picking anyone twice in the same round.</p></section>
+  <div class="board">
+    <section class="stage" aria-label="Rotation wheel">
+      <div class="stage-top"><span id="round" class="tag">ROUND 01</span><span id="progress">0 of 4 picked</span></div>
+      <progress id="meter" value="0" max="4" aria-label="Picks this round"></progress>
+      <div class="wheel-wrap" aria-hidden="true"><svg viewBox="0 0 300 300" id="wheel"></svg><svg class="pointer" viewBox="0 0 30 30"><path d="M2 3H28L15 27Z" fill="#22183d" stroke="white" stroke-width="2"/></svg></div>
+      <p id="result" role="status">Ready for the first turn</p>
+      <button id="spin" type="button">Spin for a turn <span aria-hidden="true">→</span></button>
+      <button id="undo" class="quiet" type="button" disabled>Undo last pick</button>
+    </section>
+    <section class="panel" aria-labelledby="setup">
+      <span class="eyebrow">YOUR ROTATION</span><h2 id="setup">Who’s taking turns?</h2>
+      <p>Try the example or add your own group.</p>
+      <form id="roster">
+        <label for="job">What’s the job?</label><input id="job" maxlength="60" value="Weekly meeting host" required>
+        <label for="names">Names <small>One per line</small></label><textarea id="names" rows="5" maxlength="2500" required>Alex
+Sam
+Morgan
+Jamie</textarea>
+        <button class="outline" type="submit">Start a new rotation</button>
+        <p id="message" role="status"></p>
+      </form>
+      <div class="history"><h3>Recent picks</h3><ol id="history"></ol><p id="empty">Picks will appear here as you spin.</p><button id="export" class="quiet" type="button" disabled>Download history (CSV)</button><button id="clear" class="quiet" type="button">Clear saved rotation</button></div>
+    </section>
+  </div>
+  <section id="how" class="how"><span class="eyebrow">MADE FOR REPEAT JOBS</span><h2>Random order. Equal turns.</h2><div class="steps"><article><h3>01 / Set up your group</h3><p>Give the job a name and list 2–24 people. For people with the same first name, add an initial.</p></article><article><h3>02 / Take turns</h3><p>Each spin picks from the people who haven’t been picked this round. When everyone has had a turn, the next spin starts a fresh round.</p></article><article><h3>03 / Keep your record</h3><p>Use the same browser next time, or download a CSV for your records. Clearing site data or using another browser won’t carry your rotation across.</p></article></div></section>
+</main>
+<footer><span>Wheel It Names · Fair Turns</span><span id="storage">Saved in this browser · No sign-up</span><a href="/privacy/">Privacy</a></footer>
+</body></html>

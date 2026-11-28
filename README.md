@@ -171,3 +171,25 @@ lightest part of the glass surface on every build.
 The copy, the guides and the code are original work. Fonts are Fredoka, Manrope
 and DM Mono, self-hosted under the SIL Open Font License. See `ASSET_LOG.md` for
 the image prompts and `DECISIONS.md` for the decisions behind the build.
+
+## Fair Turns: the recurring-job wheel
+
+Open `/fair-turns/` (or choose **Try Fair Turns** on the homepage). Fair Turns
+is for groups rotating a recurring job, not picking a one-off winner. Add a job
+and 2–24 names, then spin once per turn. Each round uses every name once; the
+next round may start with the person who ended the last one. Undo an accidental
+pick or download the full history as CSV. One rotation is saved per browser;
+replacing it replaces the history, so download anything you want to keep first.
+No account, permissions, server storage or advertising scripts on the tool page.
+
+For the Hostinger Git route above, merge the feature PR into `main` first. Once
+GitHub Actions publishes `deploy`, connect that branch (not the source branch)
+to the domain’s empty `public_html` in hPanel and enable automatic deployment
+if desired. Confirm that `/fair-turns/`, `/app/` and `/guides/` load over HTTPS.
+The default canonical domain is `wheelitnames.co.uk`.
+
+For AdSense, use public guide pages, not the wheel or notebook. Keep the ad
+settings disabled until Google approves the domain, the real publisher ID is
+in `ads.txt`, and the required certified consent platform and privacy updates
+are in place. This repository does not include an approved publisher account
+or a production consent platform.
