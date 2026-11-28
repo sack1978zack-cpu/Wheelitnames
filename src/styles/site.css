@@ -1,3 +1,10 @@
+/* Content pages: tokens, glass, base and components first, then the page-level
+   pieces below. Without these the prerendered HTML arrives as unstyled text. */
+@import "./tokens.css";
+@import "./glass.css";
+@import "./base.css";
+@import "./components.css";
+
 .prose h2 { margin: 36px 0 12px; }
 .prose h3 { margin: 28px 0 10px; }
 .prose p, .prose li { max-width: 68ch; }

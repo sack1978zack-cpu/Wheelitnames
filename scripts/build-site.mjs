@@ -12,12 +12,14 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, 'dist/assets');
 mkdirSync(out, { recursive: true });
 
+// Font URLs in base.css are root-relative and already copied to dist/fonts, so
+// they must stay as they are rather than being re-hashed into assets.
 await build({
   entryPoints: [join(root, 'src/styles/site.css')],
   bundle: true,
   minify: true,
   outfile: join(out, 'site.css'),
-  loader: { '.woff2': 'file' },
+  external: ['/fonts/*', '/brand/*'],
   logLevel: 'info',
 });
 

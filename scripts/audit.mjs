@@ -11,7 +11,7 @@
  *  - contrast of the text tokens over the worst-case glass background
  *  - all referenced local assets exist
  */
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -145,6 +145,42 @@ for (const [name, t] of Object.entries(themes)) {
     problems.push(`${name} theme: text-1 contrast over the glass sheen is ${worst.toFixed(2)}:1, below 4.5:1`);
   } else {
     notes.push(`${name} theme: text-1 contrast over the lightest glass is ${worst.toFixed(2)}:1`);
+  }
+}
+
+// --- The content stylesheet must carry the whole design system ---------------
+// The pages arrive as plain HTML. If site.css loses the tokens, fonts, glass or
+// component rules, every page renders as a wall of unstyled text. That happened
+// once, so it is now a build failure rather than something to notice by eye.
+const siteCssPath = join(dist, 'assets/site.css');
+if (existsSync(siteCssPath)) {
+  const siteCss = readFileSync(siteCssPath, 'utf8');
+  const required = [
+    ['--bg-base', 'design tokens'],
+    ['@font-face', 'the self-hosted fonts'],
+    ['backdrop-filter', 'the glass surface'],
+    ['.hero-grid', 'the home page hero layout'],
+    ['.site-header', 'the page header'],
+  ];
+  for (const [needle, label] of required) {
+    if (!siteCss.includes(needle)) {
+      problems.push(`site.css is missing ${label} (looked for "${needle}")`);
+    }
+  }
+  if (siteCss.length < 8000) {
+    problems.push(`site.css is only ${siteCss.length} bytes, which is too small to hold the design system`);
+  }
+} else {
+  problems.push('assets/site.css is missing');
+}
+
+// Every content page must link that stylesheet. The app shell is its own entry
+// with its own hashed bundle, so it is checked separately above.
+for (const page of pages) {
+  if (relative(dist, page) === join('app', 'index.html')) continue;
+  const html = readFileSync(page, 'utf8');
+  if (!html.includes('/assets/site.css')) {
+    problems.push(`${relative(dist, page)} does not link /assets/site.css`);
   }
 }
 
