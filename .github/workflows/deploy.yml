@@ -46,7 +46,17 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Post-deploy check script
-        run: node scripts/post-deploy-check.mjs --local
+        run: node scripts/post-deploy-check.mjs --local 2>&1 | tee check.log
+
+      - name: Write the local check output to the run summary
+        if: always()
+        run: |
+          {
+            echo '### Local check output'
+            echo '```'
+            tail -40 check.log 2>/dev/null || echo "no check.log written"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload build
         uses: actions/upload-artifact@v4
