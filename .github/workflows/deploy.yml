@@ -32,6 +32,7 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      # Resizing uses sharp rather than ImageMagick, so no system packages are needed.
       - name: Build
         run: node scripts/build-ci.mjs
 
