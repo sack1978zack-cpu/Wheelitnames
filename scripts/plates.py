@@ -316,14 +316,14 @@ def main():
     im = bloom(im, 900, 1300, 900, VIOLET, 90)
     im = bloom(im, 1750, 700, 780, ORCHID, 110)
     im = bloom(im, 1600, 640, 620, AZURE, 90)
-    place_wheel(im, (1750, 720), count=7, card=(600, 400))
+    place_wheel(im, (1560, 760), count=7, card=(900, 600))
     save(im, 'hero', 2400)
 
     sq = 1600
     im = gradient(sq, sq).convert('RGBA')
     im = bloom(im, 400, 300, 700, AZURE, 120)
     im = bloom(im, 1300, 500, 680, ORCHID, 100)
-    place_wheel(im, (800, 800), card=(470, 310))
+    place_wheel(im, (800, 820), card=(760, 520))
     save(im, 'hero-1x1', 1600)
 
 
