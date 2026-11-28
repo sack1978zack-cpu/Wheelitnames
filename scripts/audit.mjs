@@ -152,7 +152,9 @@ for (const [name, t] of Object.entries(themes)) {
 // The pages arrive as plain HTML. If site.css loses the tokens, fonts, glass or
 // component rules, every page renders as a wall of unstyled text. That happened
 // once, so it is now a build failure rather than something to notice by eye.
-const siteCssPath = join(dist, 'assets/site.css');
+const assetNames = existsSync(join(dist, 'assets')) ? readdirSync(join(dist, 'assets')) : [];
+const siteCssName = assetNames.find((f) => /^site-.*\.css$/.test(f)) ?? 'site.css';
+const siteCssPath = join(dist, 'assets', siteCssName);
 if (existsSync(siteCssPath)) {
   const siteCss = readFileSync(siteCssPath, 'utf8');
   const required = [
@@ -179,8 +181,8 @@ if (existsSync(siteCssPath)) {
 for (const page of pages) {
   if (relative(dist, page) === join('app', 'index.html')) continue;
   const html = readFileSync(page, 'utf8');
-  if (!html.includes('/assets/site.css')) {
-    problems.push(`${relative(dist, page)} does not link /assets/site.css`);
+  if (!html.includes(`/assets/${siteCssName}`)) {
+    problems.push(`${relative(dist, page)} does not link /assets/${siteCssName}`);
   }
 }
 

@@ -104,7 +104,7 @@ export function page({ slug, title, description, h1, body, active, jsonLd, image
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/${process.env.SITE_CSS ?? 'site.css'}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wheel It Names">
 <meta property="og:title" content="${esc(title)}">
@@ -126,7 +126,7 @@ ${body}
 </main>
 ${footer()}
 ${consentBanner()}
-<script type="module" src="/assets/site.js"></script>
+<script type="module" src="/assets/${process.env.SITE_JS ?? 'site.js'}"></script>
 </body>
 </html>`;
 }

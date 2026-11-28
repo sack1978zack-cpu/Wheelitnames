@@ -36,8 +36,9 @@ async function resize(input, output, width, options = {}) {
   }
 }
 
-// 1. Content pages and site assets (after Vite, so emptyOutDir cannot sweep them away).
-sh('node', [join(root, 'scripts/prerender.mjs')]);
+// 1. Content assets, then the pages that reference them (after Vite, so
+// emptyOutDir cannot sweep them away). The order matters: the pages need the
+// hashed asset filenames, which only exist once the assets are built.
 sh('node', [join(root, 'scripts/build-site.mjs')]);
 
 // 2. Brand derivatives.

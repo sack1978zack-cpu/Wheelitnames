@@ -4,7 +4,7 @@
 //
 // Usage: node scripts/preview-page.mjs [path] [out.png]
 import sharp from 'sharp';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,7 +13,9 @@ const page = process.argv[2] ?? 'index.html';
 const output = process.argv[3] ?? '/tmp/page.png';
 
 const html = readFileSync(join(root, 'dist', page), 'utf8');
-const css = readFileSync(join(root, 'dist/assets/site.css'), 'utf8');
+const assets = readdirSync(join(root, 'dist/assets'));
+const cssName = assets.find((f) => /^site-.*\.css$/.test(f)) ?? 'site.css';
+const css = readFileSync(join(root, 'dist/assets', cssName), 'utf8');
 
 // The checks that matter at a glance: is the stylesheet doing real work?
 const report = {
