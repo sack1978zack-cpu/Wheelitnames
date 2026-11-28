@@ -62,7 +62,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: dist
-          path: dist
+          path: |
+            dist
+            dist/**
+            dist/.htaccess
+          include-hidden-files: true
           retention-days: 7
 
   # Real-browser smoke and accessibility checks. Kept separate from publishing so
@@ -118,6 +122,12 @@ jobs:
 
       - name: Confirm the publishable files are present
         run: |
+          # Artefacts have historically dropped dotfiles, so fall back to the
+          # copy of the rules that is tracked in the repository.
+          if [ ! -f dist/.htaccess ]; then
+            echo "dist/.htaccess was missing from the artefact, restoring it from public/"
+            cp public/.htaccess dist/.htaccess
+          fi
           test -f dist/index.html || { echo "dist/index.html is missing"; exit 1; }
           test -f dist/.htaccess || { echo "dist/.htaccess is missing"; exit 1; }
           test -f dist/app/index.html || { echo "dist/app/index.html is missing"; exit 1; }
@@ -149,6 +159,13 @@ jobs:
         with:
           name: dist
           path: dist
+
+      - name: Restore .htaccess if the artefact dropped it
+        run: |
+          if [ ! -f dist/.htaccess ]; then
+            cp public/.htaccess dist/.htaccess
+            echo "Restored .htaccess from public/"
+          fi
 
       - name: Check FTP settings are present
         id: ftp
