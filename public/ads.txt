@@ -1,0 +1,9 @@
+# ads.txt for Wheel It Names
+#
+# Google AdSense is not enabled yet (config.ts has an empty adsenseClient, and
+# no advertising script loads until consent is given). When AdSense is
+# approved, replace pub-0000000000000000 below with your real publisher ID and
+# remove the leading hash. Until then this file stays commented so no false
+# authorised-seller record is published.
+#
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /app/_kit
+
+Sitemap: https://wheelitnames.co.uk/sitemap.xml
