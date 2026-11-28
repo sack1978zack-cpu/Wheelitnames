@@ -37,17 +37,16 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          npm run build 2>&1 | tee build.log
-          status=${PIPESTATUS[0]}
+          echo "node $(node -v), npm $(npm -v)"
+          npm run build > build.log 2>&1
+          status=$?
+          tail -60 build.log
           if [ "$status" -ne 0 ]; then
-            # Job logs can be difficult to retrieve, so put the reason where the
-            # run summary shows it without opening the log.
-            {
-              echo "### Build failed"
-              echo '```'
-              grep -iE 'error|missing|cannot|fail' build.log | tail -40 || tail -40 build.log
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
+            # Job logs are sometimes hard to retrieve, so the reason is also
+            # written as an annotation on this step.
+            while IFS= read -r line; do
+              echo "::error title=Build output::$line"
+            done < <(grep -iE 'error|missing|cannot|fail|exception' build.log | tail -20 || tail -20 build.log)
             exit "$status"
           fi
 
