@@ -44,12 +44,15 @@ for (const f of files.filter((f) => /\.(html|css|js|json|txt|xml)$/.test(f))) {
 }
 
 const css = files.filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, 'utf8')).join('\n');
-for (const m of css.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
-  const value = m[1];
-  for (const part of value.split(/[\s/]+/)) {
-    const px = /^(\d+)px$/.exec(part);
-    if (px && Number(px[1]) > 14) problems.push(`border-radius ${px[1]}px exceeds the 14px cap`);
-    if (/^(50%|999|9999|100vw)/.test(part)) problems.push(`pill or circle radius: ${part}`);
+// Check every border-radius in every stylesheet, including the site's.
+for (const file of [...files.filter((f) => f.endsWith('.css')), join(root, 'src/styles/components.css'), join(root, 'src/styles/glass.css')]) {
+  const sheet = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  for (const m of sheet.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
+    for (const part of m[1].split(/[\s/]+/)) {
+      const px = /^(\d+)px$/.exec(part);
+      if (px && Number(px[1]) > 14) problems.push(`${relative(root, file)}: border-radius ${px[1]}px exceeds the 14px cap`);
+      if (/^(50%|999|9999|100vw|999px)/.test(part)) problems.push(`${relative(root, file)}: pill or circle radius ${part}`);
+    }
   }
 }
 
