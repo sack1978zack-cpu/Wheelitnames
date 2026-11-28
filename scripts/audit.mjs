@@ -47,7 +47,7 @@ const css = files.filter((f) => f.endsWith('.css')).map((f) => readFileSync(f, '
 // Check every border-radius in every stylesheet, including the site's.
 for (const file of [...files.filter((f) => f.endsWith('.css')), join(root, 'src/styles/components.css'), join(root, 'src/styles/glass.css')]) {
   const sheet = existsSync(file) ? readFileSync(file, 'utf8') : '';
-  for (const m of sheet.matchAll(/border-radius\s*:\s*([^;]+);/g)) {
+  for (const m of sheet.matchAll(/border-radius\s*:\s*([^;}]+)(?:;|})/g)) {
     for (const part of m[1].split(/[\s/]+/)) {
       const px = /^(\d+)px$/.exec(part);
       if (px && Number(px[1]) > 14) problems.push(`${relative(root, file)}: border-radius ${px[1]}px exceeds the 14px cap`);
@@ -179,7 +179,7 @@ if (existsSync(siteCssPath)) {
 // Every content page must link that stylesheet. The app shell is its own entry
 // with its own hashed bundle, so it is checked separately above.
 for (const page of pages) {
-  if (relative(dist, page) === join('app', 'index.html')) continue;
+  if (['app', 'fair-turns'].some(dir => relative(dist, page) === join(dir, 'index.html'))) continue;
   const html = readFileSync(page, 'utf8');
   if (!html.includes(`/assets/${siteCssName}`)) {
     problems.push(`${relative(dist, page)} does not link /assets/${siteCssName}`);

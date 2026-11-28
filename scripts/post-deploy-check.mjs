@@ -19,6 +19,9 @@ const base = process.env.SITE_URL ?? 'https://wheelitnames.co.uk';
 const checks = [
   ['/', 200],
   ['/app/', 200],
+  ['/fair-turns/', 200],
+  ['/turns/mark.webp', 200],
+  ['/turns/ribbon.webp', 200],
   ['/guides/', 200],
   ...guides.map((g) => [`/guides/${g.slug}/`, 200]),
   ['/about', 200],

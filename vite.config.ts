@@ -15,7 +15,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     rollupOptions: {
-      input: { main: resolve(__dirname, 'app/index.html') },
+      input: { main: resolve(__dirname, 'app/index.html'), turns: resolve(__dirname, 'fair-turns/index.html') },
     },
   },
   server: { host: '0.0.0.0', port: 5173, allowedHosts: ['.e2b.app', 'localhost', '127.0.0.1'] },
