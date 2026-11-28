@@ -33,7 +33,31 @@ jobs:
         run: npm test
 
       - name: Build
-        run: npm run build
+        id: build
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ "$status" -ne 0 ]; then
+            # Job logs can be difficult to retrieve, so put the reason where the
+            # run summary shows it without opening the log.
+            {
+              echo "### Build failed"
+              echo '```'
+              grep -iE 'error|missing|cannot|fail' build.log | tail -40 || tail -40 build.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$status"
+          fi
+
+      - name: Keep the build log when it fails
+        if: failure() && steps.build.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          retention-days: 7
 
       - name: Post-deploy check script
         run: node scripts/post-deploy-check.mjs --local
