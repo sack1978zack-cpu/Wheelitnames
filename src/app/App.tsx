@@ -127,7 +127,8 @@ export function App() {
     );
   }
 
-  if (document.body.dataset.route === 'kit') {
+  // Hidden component gallery used for review: /app/_kit. Not linked from anywhere.
+  if (window.location.pathname === '/app/_kit') {
     return <KitPage settings={settings!} onSettings={updateSettings} />;
   }
 

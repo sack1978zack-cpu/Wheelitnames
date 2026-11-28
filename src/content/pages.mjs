@@ -27,17 +27,17 @@ const homeBody = `
 
 <section aria-label="What it does" class="benefit-grid">
   <article class="glass glass-1 benefit-card">
-    <img src="/brand/tab-add.png" alt="" width="48" height="48">
+    <img src="/brand/tabs/add.png" alt="" width="48" height="48">
     <h3 style="margin:12px 0 6px">Five seconds to add</h3>
     <p class="small" style="margin:0">A name is enough. Place, detail and photo are there when you want them, folded away when you do not.</p>
   </article>
   <article class="glass glass-1 benefit-card">
-    <img src="/brand/tab-search.png" alt="" width="48" height="48">
+    <img src="/brand/tabs/search.png" alt="" width="48" height="48">
     <h3 style="margin:12px 0 6px">Find anyone by anything</h3>
     <p class="small" style="margin:0">Search by name, place, group or the detail you remember. "Who did I meet at the quiz?" works.</p>
   </article>
   <article class="glass glass-1 benefit-card">
-    <img src="/brand/tab-practise.png" alt="" width="48" height="48">
+    <img src="/brand/tabs/practise.png" alt="" width="48" height="48">
     <h3 style="margin:12px 0 6px">Practise without pressure</h3>
     <p class="small" style="margin:0">Short rounds of ten names, scheduled at one, three and seven days. No streaks, no scores.</p>
   </article>

@@ -152,6 +152,7 @@ function guideBody(g) {
     : '';
   let inserted = 0;
   const paragraphs = [];
+  if (toc) paragraphs.push(toc);
   g.sections.forEach((s, si) => {
     paragraphs.push(`<h2 id="${s.id}">${esc(s.heading)}</h2>`);
     s.paragraphs.forEach((p, pi) => {
@@ -160,7 +161,6 @@ function guideBody(g) {
       if (inserted === 3 || (inserted === 6 && g.sections.length > 4)) {
         paragraphs.push(adSlot(inserted === 3 ? site.adSlots.inArticle1 : site.adSlots.inArticle2));
       }
-      if (pi === 0 && si === 0) toc && paragraphs.push(toc);
     });
   });
   return `<article class="article-header">

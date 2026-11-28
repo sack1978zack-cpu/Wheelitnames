@@ -230,6 +230,43 @@ export const guides = [
           'Next time you meet, use the name early in the conversation. That single act closes the loop and makes the earlier gap irrelevant.',
         ],
       },
+      {
+        id: 'the-supermarket',
+        heading: 'The supermarket problem',
+        paragraphs: [
+          'The most common place a forgotten name catches up with you is not a meeting room. It is a supermarket aisle, a school car park or a train platform, where there is no agenda to hide behind. Someone says hello with real warmth, and you have four seconds to decide what to do.',
+          'The worst option is the one most people choose: a bright, general greeting and a fast exit. It works once. The second time it happens, the other person notices, and the third time they stop saying hello. What looked like a small social saving quietly costs a relationship.',
+          'The better habit is a small, honest sentence and then a real conversation. "I am so sorry, remind me of your name." Most people will tell you, and many will add where you last met, which is exactly the cue you needed. You leave the aisle with the name, the context, and a warmer exchange than the escape would have given you.',
+        ],
+      },
+      {
+        id: 'repair-after',
+        heading: 'Repairing things afterwards',
+        paragraphs: [
+          'If you did the bright-and-exit thing, it can be repaired. The next time you see the person, name it before they do: "I saw you in the Co-op last week and I completely blanked on your name. I am sorry." That sentence does three useful things at once. It shows you recognised them, it shows you cared enough to come back to it, and it gives them permission to be generous.',
+          'Most people have done the same thing themselves, often that week. The awkwardness you are imagining is usually much larger in your head than in theirs, and an honest repair is usually met with relief rather than judgement.',
+          'If you are likely to see the person again in a specific setting, note them now, with the place and the detail. The repair is the moment to write it down, not a later moment you will forget.',
+        ],
+      },
+      {
+        id: 'scripts',
+        heading: 'Four scripts for four situations',
+        paragraphs: [
+          'At work, with a colleague you see weekly: "I know your face and I have gone completely blank on your name. Remind me?" Short, warm, and it treats the gap as ordinary.',
+          'At a school gate, with a parent you have chatted to twice: "I am so sorry, your name has gone completely. We spoke by the gate last week." The place does half the work, and it shows you remember the conversation even if the label has slipped.',
+          'At a family gathering, with a relative by marriage: "Help me out, remind me of your name." Nobody in a family expects to be remembered by everyone, and asking is far better than a vague "hello you".',
+          'After a long gap, with someone who clearly knows you well: "I am going to be honest, I have completely lost your name, and I am embarrassed about it. Remind me?" The honesty lands better than a bluff, almost every time.',
+        ],
+      },
+      {
+        id: 'avoidance',
+        heading: 'The cost of avoidance',
+        paragraphs: [
+          'The alternative to asking is avoidance, and it is more expensive than it looks. You start taking a different route past the desk. You leave the school pick-up two minutes later. You stop going to the thing where the person might be.',
+          'None of that is a conscious decision, which is what makes it corrosive. A single unasked question turns into a small, unspoken withdrawal from a relationship you actually value.',
+          'The moment you ask, the avoidance stops. It is often the shortest path back to an ordinary friendship, and it costs one slightly awkward sentence.',
+        ],
+      },
     ],
   },
   {
@@ -295,6 +332,42 @@ export const guides = [
         paragraphs: [
           'Three things help, and they are unglamorous: pay attention for two seconds at the moment of introduction, attach the name to something concrete, and review it later at spaced intervals.',
           'Everything else, from memory palaces to mnemonics, is a variation on those three. The good news is that a small system beats a strong memory, and a small system is something anyone can build.',
+        ],
+      },
+      {
+        id: 'face-name',
+        heading: 'Faces and names are stored differently',
+        paragraphs: [
+          'A face is processed as a whole pattern, quickly and largely automatically. You can recognise someone you last saw a decade ago, in a different haircut, without effort. Names are different: they behave more like a fact you have to look up, attached to a person rather than part of them.',
+          'Research on naming describes this as a two-stage process. You recognise the person, which produces a warm sense of familiarity, and then you retrieve the name, which is a separate lookup. The lookup can fail while the recognition succeeds, which is exactly why you can be certain you know someone and still have nothing to call them.',
+          'Once you know that these are two different jobs, the experience makes more sense. It is not that you have forgotten the person. It is that the label has come loose.',
+        ],
+      },
+      {
+        id: 'older',
+        heading: 'What changes as we get older',
+        paragraphs: [
+          'Most people notice names getting harder in their forties and fifties, and assume the worst. In ordinary healthy ageing, the usual change is speed of retrieval rather than loss of knowledge. The name is still there; it takes a moment longer to arrive.',
+          'That matters for how you respond. Pushing harder at a retrieval that is already slow tends to make it slower. Giving it a cue, a place, a first letter or a context, usually works better than effort alone.',
+          'It also matters for how you design your own system. If retrieval is slower, a written note is worth more, not less. The note is doing the lookup for you at the exact moment the lookup is least reliable.',
+        ],
+      },
+      {
+        id: 'what-to-do',
+        heading: 'What to do with this, practically',
+        paragraphs: [
+          'If names are arbitrary labels, give them a hook: a picture, a rhyme, a place. If introductions divide your attention, give the name one deliberate second and then write it down. If retrieval is slower than it used to be, use a cue rather than effort.',
+          'None of this requires a better memory. It requires a small set of habits that make up for the way memory actually works, which is the whole point of keeping notes on the people you meet.',
+          'The reassuring part is that the same findings explain why a simple system works so well. You are not fighting your memory; you are giving it a second route to the same information.',
+        ],
+      },
+      {
+        id: 'myth',
+        heading: 'Three myths worth dropping',
+        paragraphs: [
+          'The first myth is that you are either good with names or you are not. In practice, most of the difference between people comes from what they do at the moment of introduction and afterwards, not from raw ability.',
+          'The second is that repeating a name many times in a row helps. It feels useful and mostly is not; spaced retrieval is what makes a name stick.',
+          'The third is that forgetting someone\'s name means you do not care. Attention, noise and divided focus explain far more forgetting than indifference does, which is why the kindest response to a blank is to give the name and move on.',
         ],
       },
     ],
@@ -364,6 +437,51 @@ export const guides = [
           'If you cannot remember which of two people said what, say so lightly in the message rather than risking the wrong attribution. People forgive a muddle; they notice a bluff.',
         ],
       },
+      {
+        id: 'badges',
+        heading: 'Use the badges, carefully',
+        paragraphs: [
+          'If the event provides name badges, use them, but use them the way a polite person would: glance once, then talk to the face. Reading a badge while someone is speaking to you is worse than not knowing the name at all.',
+          'Badges are particularly useful at the end of a conversation, when you are noting the person down. Take thirty seconds in a quiet spot to write the card properly while the badge and the conversation are both fresh.',
+          'If a badge is hand-written and ambiguous, ask. "Is that Anita with an i?" is a natural question and settles it for good.',
+        ],
+      },
+      {
+        id: 'leaving',
+        heading: 'Leaving well, and what to send afterwards',
+        paragraphs: [
+          'The last thirty seconds of a conversation are the best place to lock a name in. "It was good to meet you, Dan" does the job in four words, and it gives the other person a chance to correct you while correcting is still easy.',
+          'If you are collecting several people in one evening, a short note at the door pays for itself. Name, where you spoke, one detail, and what you said you would do. Two minutes at the door beats an hour of reconstruction the next morning.',
+          'The follow-up message the next day is a second review disguised as good manners. "Hello Anita, we met by the coffee at the Leeds event." Keep it short, reference something specific, and do not attach a request unless you actually have one.',
+        ],
+      },
+      {
+        id: 'room',
+        heading: 'Reading the room',
+        paragraphs: [
+          'Most events have a rhythm: a noisy arrival, a talk or a formal bit, then a quieter period with drinks. The quiet period is where conversations happen and where names are learned. The noisy arrival is where names are lost.',
+          'If you can choose, arrive early. The first twenty people in a room are easy to meet one at a time, and they are often the ones you will talk to properly later. Arriving late means meeting everyone at once, in a crowd, at volume.',
+          'Position yourself away from the speakers and the door. A corner with three people is a conversation; the middle of the room with thirty is a scrum.',
+        ],
+      },
+      {
+        id: 'honest',
+        heading: 'Being honest about your memory',
+        paragraphs: [
+          'A short, cheerful admission early in a conversation does more for you than any technique. "I am terrible with names, so bear with me" gives the other person permission to repeat theirs and removes the pressure from both sides.',
+          'It also sets up the second ask, which is the one that matters most. If you need the name again ten minutes later, you have already made it a joke you both understand rather than an insult.',
+          'People judge the effort far more than the memory. The person who asks twice and gets it right is remembered more warmly than the person who never asks and never gets it right.',
+        ],
+      },
+      {
+        id: 'networking-notes',
+        heading: 'Notes are not rude',
+        paragraphs: [
+          'There is an old etiquette that says writing something down while people are talking is impolite. It is not, if you do it at the right moment. The right moment is the gap after a conversation, not the middle of one.',
+          'What is rude is the opposite: appearing to listen, then leaving with no idea who you were speaking to. A notebook, or two lines on a phone at the end of the room, is a sign that the conversation mattered enough to record.',
+          'If someone notices, a short explanation is all it takes. "I am terrible at names, so I write them down" is a sentence almost everyone understands, and it often starts a good conversation of its own about exactly this problem.',
+        ],
+      },
     ],
   },
   {
@@ -429,6 +547,51 @@ export const guides = [
         paragraphs: [
           'By weeks three and four the names you use every day will be secure; the once-a-week names will start to fade. Practise those specifically, or they will be gone by the summer.',
           'It is also worth exporting a backup. Your phone will be in a bag, on a table and, at some point, in a toilet. A backup file costs ten seconds.',
+        ],
+      },
+      {
+        id: 'buddy',
+        heading: 'Find one person who can check you',
+        paragraphs: [
+          'Every new job has someone who knows everyone: the person on reception, the office manager, the longest-serving colleague on your floor. Asking them once, early, whether you have a name right is worth a week of guessing.',
+          'Choose your moment and keep it small. "Can I check I have this right, is it Niamh as in Neev?" is a question people are happy to answer. A running commentary of your uncertainties is not.',
+          'Write the correction down straight away. Asking the same person twice because you did not note the answer is the thing that actually wears thin.',
+        ],
+      },
+      {
+        id: 'first-weeks',
+        heading: 'The first six weeks in practice',
+        paragraphs: [
+          'Week one is a flood; weeks two to four are where the gaps show. By the end of the first month you will know the people you work with daily and be hazy on everyone else. That is normal, and it is the moment to spend five minutes reviewing the cards for the people you see weekly rather than daily.',
+          'Week five and six are when the second wave arrives: the people from other teams, the contractors, the regular visitors. Add them as you meet them rather than promising yourself you will look them up later.',
+          'At the end of the first month, export a backup. Your phone has been in a bag, on a canteen table and possibly in a taxi. Ten seconds of housekeeping protects everything you have learned.',
+        ],
+      },
+      {
+        id: 'tools',
+        heading: 'Use the tools the job already gives you',
+        paragraphs: [
+          'A new job usually comes with artefacts that do the work for you: an org chart, a team page, a seating plan, a calendar of recurring meetings. Each one is a free review, if you look at it with names in mind rather than admin.',
+          'The org chart is especially useful in the first week, because it gives you the shape of the place before you know the people. Learn the names of the five people closest to you in it, and let the rest fill in as you meet them.',
+          'Meeting invites are a quiet daily review. Before each one, glance at who is coming. Two seconds, and you arrive knowing who you are about to speak to.',
+        ],
+      },
+      {
+        id: 'mistakes',
+        heading: 'The three mistakes new starters make',
+        paragraphs: [
+          'The first is trying to learn everyone in week one. It cannot be done, and the attempt burns the attention you need for the people you will actually work with.',
+          'The second is not writing anything down, on the grounds that it will stick. It will not, and the colleague whose name you got wrong three times in a fortnight notices.',
+          'The third is never asking for pronunciation. A name said wrongly every day for a year is a small, constant irritation that a five-second question in week one would have prevented.',
+        ],
+      },
+      {
+        id: 'job-notes',
+        heading: 'Keeping the notes separate from the job',
+        paragraphs: [
+          'Your name notebook is not a work document. Keep it on your own device, do not sync it to a work account, and do not export it to a shared drive. The point of the tool is that it belongs to you.',
+          'That separation also makes it safe. A personal record of who you met and where is a different thing from a staff directory, and it should stay that way. If a colleague asks what you are typing, the honest answer is a private note about names, which is not sensitive.',
+          'When you leave the job, the notes are still yours. Some of those people will turn into real contacts, and the ones who do not can be archived or deleted without affecting anyone else.',
         ],
       },
     ],
@@ -506,6 +669,42 @@ export const guides = [
           'Two minutes on a Sunday evening is a better investment than an hour in a panic before parents\' evening.',
         ],
       },
+      {
+        id: 'first-lesson',
+        heading: 'The first lesson, minute by minute',
+        paragraphs: [
+          'Stand at the door and greet each pupil by name as they come in. With a seating plan in your hand and thirty faces in front of you, this is alarming for the first two minutes and then it becomes a rhythm. Say the name, look at the face, let them in.',
+          'Do not test yourself publicly. If a name will not come, look at the plan without comment and carry on. Pupils do not mind you checking; they mind being made into the quiz.',
+          'By the end of the first lesson you will have said every name at least once, attached to the correct face, in the correct seat. That single pass is worth more than an hour of studying photographs at home.',
+        ],
+      },
+      {
+        id: 'pronunciation-class',
+        heading: 'Names that need care in a class',
+        paragraphs: [
+          'A class list often contains names from several languages, and some will be unfamiliar to you. The work is the same as anywhere else, but the stakes are higher, because a pupil who is never named correctly may stop correcting and start avoiding.',
+          'Ask privately, early, and write the sound in your own notation. "How do you say your name?" takes a moment at the door or after a lesson, and it is a question that reads as respect rather than ignorance.',
+          'Then use it. A name said correctly in week one is a small, repeated signal that this is a room where people are seen. That is worth more than any display on the wall.',
+        ],
+      },
+      {
+        id: 'parents',
+        heading: 'Parents and carers, too',
+        paragraphs: [
+          'The class list is only half the names. Parents and carers arrive at the gate, at parents\' evening and at events, and they are harder because you see them less often and often in groups.',
+          'Attach a parent to their child in your notes. "Ravi\'s dad, blue van, talks about cricket" is a cue that works at the gate in a way that a surname never would.',
+          'Keep it separate from the pupil records. A personal notebook about the people you meet is not a school system, and it should not try to be one.',
+        ],
+      },
+      {
+        id: 'handover',
+        heading: 'At the end of the year',
+        paragraphs: [
+          'When a class moves on, your notes about them should go too. That is a privacy point as much as a practical one: the reasons you needed their names have ended, and the notes should follow.',
+          'Delete the pupils and parents at the end of the year, or archive them and delete at the start of the next. What you keep is the technique, not the data.',
+          'The exception is the handful of colleagues you now know well. Those belong in your real contacts, which is exactly what the archive action is for.',
+        ],
+      },
     ],
   },
   {
@@ -563,6 +762,51 @@ export const guides = [
         paragraphs: [
           'Once you have the name, use it before the conversation ends. "Thanks for your help, Anita." That single use, at the moment you have finally learned it, is worth a dozen silent repetitions.',
           'Then note it, with the pronunciation, and let the spaced review handle the rest.',
+        ],
+      },
+      {
+        id: 'groups',
+        heading: 'When there are several people at once',
+        paragraphs: [
+          'A group introduction is the hardest case, because everyone says their name in a rush and everyone is also thinking about their own. The trick is to take them one at a time. "Sorry, start with me: your name again?"',
+          'Then go round in order and repeat each name back as you hear it. "So that is Rachel, Tom, Anita and Sam." It takes eight seconds and turns a blur into a list. Nobody minds; most people are quietly grateful, because they were about to forget too.',
+          'If there are more than five, write them down as soon as you sit down. A short note in the gap beats trying to hold a room in your head.',
+        ],
+      },
+      {
+        id: 'difficult-sounds',
+        heading: 'Sounds your language does not have',
+        paragraphs: [
+          'Some names contain sounds that do not exist in English, and no amount of good will makes them easy on the first attempt. The useful approach is to ask for the sound slowly, try it, and accept correction without embarrassment.',
+          'A practical trick: ask the person to say the name twice, once slowly and once at normal speed. The slow version gives you the pieces; the normal version gives you the rhythm and the stress, which matter more than any individual consonant.',
+          'Record it in your own spelling, with the stressed syllable in capitals. Your notation does not need to be correct by any standard; it needs to be readable by you in the corridor before the next meeting.',
+        ],
+      },
+      {
+        id: 'phones',
+        heading: 'When you cannot hear at all',
+        paragraphs: [
+          'Loud rooms, bad phone lines and masks all create the same problem: the name arrives as a shape rather than a sound. Asking is the only fix, and asking early is much easier than asking late.',
+          'A useful sentence for a noisy room: "I missed that, the room is loud. Say it again?" It puts the blame on the room, which is where it belongs, and it is true.',
+          'On a video call, ask for the spelling in the chat. It is a normal thing to do, it gets you a written record, and it does not interrupt the conversation.',
+        ],
+      },
+      {
+        id: 'check',
+        heading: 'Checking you have it right',
+        paragraphs: [
+          'Repeating a name back is the single best way to confirm you heard it, and it is a natural part of a good introduction. "Anita, yes?" takes a second and settles it.',
+          'If you are not sure of the pronunciation, say it and invite correction in the same breath: "Anita, with the stress on the first bit?" People correct a friendly attempt far more readily than they volunteer a correction unprompted.',
+          'Then write it down while it is still in your ears. A name you have just confirmed is the easiest one you will ever record.',
+        ],
+      },
+      {
+        id: 'repeating',
+        heading: 'The repeat that confirms it',
+        paragraphs: [
+          'When someone repeats their name, say it back immediately, even if you are fairly sure. "Ravi, thank you." The repetition does two jobs: it locks the sound in and it gives the other person a chance to correct you before the conversation moves on.',
+          'If there is any doubt about the pronunciation, this is the moment for it. "Ravi, is that Rah-vee?" People almost always answer gladly, because it shows you are trying to get it right rather than settling for close enough.',
+          'Then let it go. Asking once, repeating once and moving on is the social version of the technique; asking three times in the same introduction is not more accurate, just more awkward.',
         ],
       },
     ],
@@ -632,6 +876,51 @@ export const guides = [
           'The combination is the point: a little structure in your head, a little structure on the phone, and no single point of failure.',
         ],
       },
+      {
+        id: 'worked-example',
+        heading: 'A worked example, start to finish',
+        paragraphs: [
+          'Suppose you meet four people at a neighbour\'s barbecue: Rachel, who has an allotment; Dan, who cycles everywhere; Anita, who is a nurse; and Tom, who is moving house next month.',
+          'Your route has six stops. At the front door, Rachel is digging a huge vegetable patch in your hallway. On the shoe rack, Dan\'s bicycle is balanced on the shoes. On the hall table, Anita is bandaging the table leg. At the kitchen doorway, Tom is carrying a sofa through it sideways.',
+          'Walk the route once, in order, before you sit down. Do not add more stops than you have people. The next day, walk it again. By the third day the images will have become attached to the names, and the written cards will carry the details after that.',
+        ],
+      },
+      {
+        id: 'limits',
+        heading: 'Where the technique stops working',
+        paragraphs: [
+          'A memory palace is excellent for a handful of names over a day or two, and poor for a hundred names over a year. The images fade if they are never walked, and a route holding four sets of images becomes a muddle.',
+          'It is also difficult to use while you are being introduced, because building an image takes a second or two of apparent distraction. Practise it at home first, with names you already know, until it is quick enough to do while nodding.',
+          'The honest summary: use the palace to bridge the first two days, and use written notes to carry the rest. Neither replaces the other, and together they are very hard to beat.',
+        ],
+      },
+      {
+        id: 'choosing-images',
+        heading: 'Choosing images that actually stick',
+        paragraphs: [
+          'The best images are concrete, exaggerated and, ideally, moving. A man called Mark becomes a giant marker pen, wobbling. A woman called Holly becomes a holly bush that scratches as you pass.',
+          'Abstract associations do not work. "Mark reminds me of marketing" is a thought, not an image, and thoughts slide off. You need something you could draw.',
+          'If an image will not stay, it is usually too polite. Make it bigger, louder or more ridiculous until it holds. Nobody is watching, and the sillier the image the less likely it is to be confused with another.',
+        ],
+      },
+      {
+        id: 'practice',
+        heading: 'Practising the route before you need it',
+        paragraphs: [
+          'Build the route once, at home, with names you already know. Walk it aloud. Add an image, then walk it again. Ten minutes of practice is enough to make the technique usable in a real introduction.',
+          'Then use it for a real occasion: a party, a class, a first day. Afterwards, walk the route and write down whatever survived. You will be surprised how much does.',
+          'Like any skill, it improves with use. The first attempt is slow and slightly self-conscious. The fifth is quick enough to do while shaking hands.',
+        ],
+      },
+      {
+        id: 'daily',
+        heading: 'Using it on an ordinary day',
+        paragraphs: [
+          'You do not need an event to practise. The next time you meet three new people, place them on your route as you would furniture. A neighbour, a shopkeeper, a new colleague: each gets a stop.',
+          'The point is not to build a permanent system. It is to get so used to the movement that your mind does it while your mouth is still saying hello. That fluency is what makes the technique usable under pressure.',
+          'Once you have done it ten times, you will notice that the images arrive faster than the reasoning. That is the technique becoming a habit, which is exactly what you want.',
+        ],
+      },
     ],
   },
   {
@@ -697,6 +986,51 @@ export const guides = [
         paragraphs: [
           'You will not learn a large family in one afternoon. Aim to be reliable with the people you see often and accurate with the ones you see once a year. That is a realistic goal and, in practice, an impressive one.',
           'A private note, reviewed before the big occasions, does the heavy lifting. Nobody needs to know you did it.',
+        ],
+      },
+      {
+        id: 'first-meeting',
+        heading: 'The first meeting, handled well',
+        paragraphs: [
+          'The first time you meet a partner\'s family, the pressure is doing the forgetting, not the remembering. You are meeting eight people at once, in a house you do not know, with a partner who is also nervous.',
+          'Lower the target. Aim to leave with four names and four details, not twelve. The people who matter most on the day are the ones you will see most often over the next year, and they are usually the ones you actually spoke to.',
+          'In the car on the way, ask your partner to run the names once more. Write them down when you stop. Nobody expects you to arrive knowing everyone; they expect you to make an effort, and notes are an effort that shows up later as getting it right.',
+        ],
+      },
+      {
+        id: 'annual',
+        heading: 'The once-a-year problem',
+        paragraphs: [
+          'Some relatives you see once a year, at the same event, every time. Those are the names most likely to go, because there is no natural review in between and the occasion is dense.',
+          'Before the event, look at the cards for five minutes. Not a study session; a glance at who is coming and one detail each. Then use the name early when you greet them, which closes the loop and does most of the work.',
+          'Afterwards, update anything that changed: a new baby, a move, a job. Those updates are what make the next year\'s glance useful rather than stale.',
+        ],
+      },
+      {
+        id: 'siblings',
+        heading: 'Siblings, partners and children',
+        paragraphs: [
+          'Family networks are dense, and the most useful thing you can note is who belongs with whom. "Rachel, Tom\'s sister, married to James, two children" tells you more at a glance than a job title ever will.',
+          'Children are a particular case, because they change quickly and you may meet them at very different ages. Note the name and the age at the time, and update it when you next see them.',
+          'Pets are not a joke here; they are some of the strongest retrieval cues in a family. The greyhound\'s name will bring the owner back faster than anything else on the card.',
+        ],
+      },
+      {
+        id: 'awkward',
+        heading: 'The awkward relatives',
+        paragraphs: [
+          'Every family has a relationship that is complicated: the uncle nobody mentions, the cousin who fell out with someone, the ex who is still at Christmas. You do not need the history to get the name right.',
+          'Note the name and the neutral facts, and let your partner fill in the rest in the car. A private note is not the place for family politics, and getting the name right is the only job you actually have.',
+          'If you are unsure whether to use a name, use it. A friendly "hello, how are you?" with the correct name will land well in almost every situation, and the alternative, avoiding the person, lands badly in all of them.',
+        ],
+      },
+      {
+        id: 'time',
+        heading: 'Give it time',
+        paragraphs: [
+          'Nobody learns a new family in an afternoon, and trying too hard can look like performance. The realistic goal for the first year is to be reliable with the eight or so people you see most often and to be accurate with everyone at Christmas.',
+          'That is plenty. The relatives who notice will notice mostly because someone took the trouble, and the ones who do not notice will simply treat you as a person who knows their name.',
+          'Keep the notes private and keep them current. A card updated twice a year is worth more than an elaborate system you abandoned in March.',
         ],
       },
     ],
@@ -766,6 +1100,51 @@ export const guides = [
           'Record both the spelling and the sound. They are different facts and both are useful.',
         ],
       },
+      {
+        id: 'names-you-know',
+        heading: 'Names you think you know',
+        paragraphs: [
+          'Some of the errors that sting most are not unusual names at all. They are ordinary names said the wrong way: the Siobhan who is not "see-ob-han", the Naomi with a different stress from the one you expected, the Graham who is definitely not "gram".',
+          'The safest habit is to listen before you assume. When someone says their own name, hear it rather than pattern-matching it to the nearest familiar name. If it differs from what you expected, note the difference immediately, because your expectation will overwrite your memory within minutes.',
+          'If you have known someone for years under the wrong pronunciation, you can still fix it. "I have been saying this wrong for two years, sorry. How is it really?" is a slightly awkward sentence that people almost always take well.',
+        ],
+      },
+      {
+        id: 'written-names',
+        heading: 'When the written name and the spoken name differ',
+        paragraphs: [
+          'Many names are spelled one way and said another, and many more are spelled the same and said differently by different families. The spelling is for writing; the sound is for talking. Treat them as two separate facts and record both.',
+          'For emails and invitations, ask for the spelling even if you have heard the name many times. "And how do you spell that?" takes five seconds and prevents the more public error of a misspelt name in a greeting.',
+          'For anything formal, wedding invitations or a name on a card, get it confirmed in writing before it is printed. That is not pedantry; it is the difference between a keepsake and an apology.',
+        ],
+      },
+      {
+        id: 'varies',
+        heading: 'When the same name varies by family',
+        paragraphs: [
+          'Many names have more than one accepted pronunciation, and which one is right depends on the family. Ree-ann and Ray-ann are both Ann(e); the person in front of you is the authority.',
+          'That means asking is not a sign of ignorance; it is the only way to be correct. "Is that Ree-ann or Ray-ann?" is a question people answer gladly, because it shows you are paying attention to them rather than to the spelling.',
+          'Once you know, use it consistently. Switching between two pronunciations reads as not having listened, even if you were being flexible.',
+        ],
+      },
+      {
+        id: 'respect',
+        heading: 'Why this matters more than it seems',
+        paragraphs: [
+          'A name is one of the few things a person carries everywhere. Getting it right is a small, repeated act of respect; getting it wrong, repeatedly, is a small, repeated signal that they are not quite worth the effort.',
+          'The effort involved is genuinely tiny: ask once, write the sound down, say it aloud before you meet again. That is perhaps thirty seconds in total, spread across months.',
+          'It is also one of the cheapest ways to be memorable for the right reason. People remember the person who learned to say their name.',
+        ],
+      },
+      {
+        id: 'effort',
+        heading: 'Effort is visible',
+        paragraphs: [
+          'People can usually tell the difference between someone who has never thought about their name and someone who has tried and got it slightly wrong. The second is warmly received; the first is quietly noted.',
+          'That means trying is the right strategy even when it is imperfect. Saying a name with a reasonable attempt and asking for correction beats avoiding the name entirely, which is the one option nobody forgives for long.',
+          'The exception is carelessness. Once someone has told you how they say it, write it down. Asking twice because you did not record the answer is the behaviour that actually reads as not caring.',
+        ],
+      },
     ],
   },
   {
@@ -833,6 +1212,51 @@ export const guides = [
           'Note the people you liked. Those are the relationships worth carrying forward, and they are worth more of your attention than the ones you merely met.',
         ],
       },
+      {
+        id: 'plus-one',
+        heading: 'If you are the plus-one',
+        paragraphs: [
+          'Being the plus-one at a wedding is its own challenge: a whole family, a whole friendship group, and nobody expects you to know anyone. That low expectation is also your opportunity, because four or five names learned properly will make you memorable for the right reasons.',
+          'Ask your partner for a briefing in the car or on the train: who the key people are, how you know them, and one detail each. Write it down at the first quiet moment, before the ceremony starts.',
+          'During the day, concentrate on the people at your table. You have three hours and eight people; those are the names you can genuinely keep, and they are the people you are most likely to see again.',
+        ],
+      },
+      {
+        id: 'speeches',
+        heading: 'The names that get said out loud',
+        paragraphs: [
+          'Speeches are a gift for name learning, because the important names are repeated, in context, in front of you. Listen for the names that come up more than once: those are the people at the centre of the day, and they are worth noting.',
+          'A photograph of the order of service or the seating plan, taken while it is still on the table, gives you a written record to check against later. It is the fastest way to convert a happy blur into something you can use.',
+          'The next day, match the photographs to the names while the day is fresh. It takes ten minutes and it is the difference between remembering the wedding and remembering the people.',
+        ],
+      },
+      {
+        id: 'week-before',
+        heading: 'The week before',
+        paragraphs: [
+          'If you are close to the couple, you may get the guest list. If you are not, ask your partner or your host for a short briefing. Five names and how you know them is enough to transform the day.',
+          'Write the briefing down the same evening, while the person explaining it is still available to correct you. A list in your head will be gone by Saturday.',
+          'Decide in advance what you will do about photographs. Taking two minutes to capture the table plan and the order of service gives you a written record that will be useful the next day.',
+        ],
+      },
+      {
+        id: 'aftermath',
+        heading: 'The days after',
+        paragraphs: [
+          'The day after a wedding, most people have a warm blur and very few names. Fifteen minutes with the photographs is the highest-value review you will do all week.',
+          'Work through the pictures with people in them and match faces to names while the conversations are still fresh. Add a card for anyone you spoke to at length and would like to see again.',
+          'Then send one or two messages. A short note to the person you spent an hour talking to is both good manners and a second review, and it is how a good conversation becomes a friendship.',
+        ],
+      },
+      {
+        id: 'small',
+        heading: 'Small talk that carries names',
+        paragraphs: [
+          'The most useful thing you can do at a wedding is ask people how they know the couple. It starts a real conversation and, almost always, produces the name in context: "I am Anita, I work with Rachel."',
+          'Listen for the name in that sentence and repeat it once. Then you have the name, the relationship and the cue, all from one question that people are delighted to answer.',
+          'Do this four or five times during the day and you will leave knowing more people properly than most guests, without once looking like you were collecting them.',
+        ],
+      },
     ],
   },
   {
@@ -898,6 +1322,51 @@ export const guides = [
         paragraphs: [
           'After a month of short rounds, most names will need one review every few weeks. The people you see often will not need reviewing at all, because real life is doing it for you.',
           'At that point the practice round becomes a light touch: ten names before a big meeting, a few before a parents\' evening. That is the system working as intended.',
+        ],
+      },
+      {
+        id: 'why-effort',
+        heading: 'Why the effort feels wrong at first',
+        paragraphs: [
+          'Retrieval practice feels harder than rereading, and that is the point. When you try to recall a name before seeing it, you are doing the work that strengthens the memory. When you read a list of names, you are doing something that feels productive and mostly is not.',
+          'This is why a good practice round shows you everything except the name. The place, the detail, the face, and a gap where the name should be. Filling that gap is the exercise.',
+          'Expect the first few rounds to feel slightly uncomfortable. That discomfort is the retrieval working, not the system failing, and it fades as the names become secure.',
+        ],
+      },
+      {
+        id: 'two-minutes',
+        heading: 'Two minutes, done properly',
+        paragraphs: [
+          'A good round is short and calm. Ten names, one at a time, no timer and no score. If you have two minutes in a queue, that is a round. If you have ten minutes, do two rounds and stop.',
+          'The best moment to practise is just before you are likely to need the names. Ten cards before a parents\' evening, or five before a meeting with a new team, beats an hour on a Sunday with no context.',
+          'Then close it. The app will bring the names back when they are due, which is exactly the behaviour that makes the whole system work without willpower.',
+        ],
+      },
+      {
+        id: 'scheduling',
+        heading: 'Scheduling around real life',
+        paragraphs: [
+          'A schedule that assumes a quiet Sunday will fail in a busy week. Build the habit around moments you already have: the kettle, the queue, the two minutes before a meeting starts.',
+          'If you miss three days, do not restart and do not compensate. Pick up where you left off. The intervals are a guide to spacing, not a contract you can break.',
+          'The best sign that a schedule is working is that it feels almost too easy. Ten names, once, in a gap. That is the design.',
+        ],
+      },
+      {
+        id: 'evidence',
+        heading: 'What the evidence says, briefly',
+        paragraphs: [
+          'The spacing effect is one of the most replicated findings in the study of learning: material reviewed at intervals is retained far better than the same material reviewed in one block. The retrieval effect is the other half: trying to recall strengthens memory more than rereading does.',
+          'Both findings come from laboratory work on words and facts, and names behave the same way because they are a kind of fact attached to a face. The app applies both: spaced intervals, and a cue with the answer hidden.',
+          'What the evidence does not support is cramming, streaks or scores. Those feel motivating and do very little for long-term retention, which is why none of them are in Wheel It Names.',
+        ],
+      },
+      {
+        id: 'names-vs',
+        heading: 'Why names suit this better than facts',
+        paragraphs: [
+          'Spaced repetition has a reputation as a chore, mostly because it is applied to things you have to learn and do not care about. Names are the opposite: they are attached to people you actually want to know.',
+          'That changes the emotional weight. Reviewing ten names is not a study session, it is a two-minute reminder of the people you met last week. The same mechanism, with a friendlier purpose.',
+          'It also means the review has an immediate payoff. You will use the name the next day, in a real conversation, and the memory will strengthen in the way that matters most.',
         ],
       },
     ],

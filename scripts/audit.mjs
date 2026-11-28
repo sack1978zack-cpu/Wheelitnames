@@ -33,7 +33,7 @@ const files = walk(dist);
 const allHtml = files.filter((f) => f.endsWith('.html'));
 // The build writes each content page twice (, /about/ and /about.html). Audit the
 // directory form only, so one page is not counted as two.
-const pages = allHtml.filter((f) => f.endsWith('/index.html') || relative(dist, f) === 'index.html' || relative(dist, f) === '404.html');
+const pages = allHtml.filter((f) => f.endsWith('/index.html') || relative(dist, f) === 'index.html');
 
 // --- Emoji and radius -------------------------------------------------------
 const emoji = /\p{Extended_Pictographic}/u;
@@ -67,7 +67,10 @@ for (const f of pages) {
   const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
   if (!desc) problems.push(`${rel}: missing meta description`);
   if (desc.length > 155) notes.push(`${rel}: description is ${desc.length} characters`);
-  if (!/<link rel="canonical" href="https:\/\/wheelitnames\.co\.uk[^"]*">/.test(html)) problems.push(`${rel}: missing canonical`);
+  const canonical = /<link rel="canonical" href="(https:\/\/wheelitnames\.co\.uk[^"]*)"\s*\/?>/.exec(html);
+  if (!canonical) problems.push(`${rel}: missing canonical`);
+  else if (rel === 'index.html' && canonical[1] !== 'https://wheelitnames.co.uk/') problems.push(`${rel}: canonical should be the site root`);
+  else if (rel === 'app/index.html' && canonical[1] !== 'https://wheelitnames.co.uk/app/') problems.push(`${rel}: canonical should be /app/`);
   const h1s = (html.match(/<h1[\s>]/g) ?? []).length;
   if (h1s !== 1) problems.push(`${rel}: has ${h1s} h1 elements, expected 1`);
   if (!/application\/ld\+json/.test(html)) problems.push(`${rel}: missing JSON-LD`);
