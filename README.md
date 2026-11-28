@@ -92,10 +92,17 @@ The workflow therefore publishes `dist/` to a `deploy` branch on every push.
    repository settings under Webhooks, content type `application/json`, so a
    push redeploys without pressing Deploy.
 
+Only `main` publishes. A working branch runs the build and the checks without
+touching the `deploy` branch, so an unreviewed branch cannot replace the live
+site.
+
 If the site loads but is unstyled or 404s on `/app/`, the `.htaccess` file did
 not arrive. File Manager hides dotfiles by default: use Show hidden files and
 confirm `.htaccess` sits directly in `public_html`. A `htaccess.txt` copy is
 published alongside it in the deploy branch for reference.
+
+The build needs no system packages. Resizing runs through `sharp`, an ordinary
+npm dependency, so `npm ci` is enough on any machine and in CI.
 
 ### Route B: GitHub Actions over FTPS
 
