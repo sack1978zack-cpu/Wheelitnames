@@ -1,0 +1,29 @@
+/* Content pages: tokens, glass, base and components first, then the page-level
+   pieces below. Without these the prerendered HTML arrives as unstyled text. */
+@import "./tokens.css";
+@import "./glass.css";
+@import "./base.css";
+@import "./components.css";
+
+.prose h2 { margin: 36px 0 12px; }
+.prose h3 { margin: 28px 0 10px; }
+.prose p, .prose li { max-width: 68ch; }
+.prose ul, .prose ol { padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+.prose blockquote {
+  margin: 24px 0; padding: 16px 20px; border-left: 3px solid var(--accent-violet);
+  background: rgba(255,255,255,0.06); border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.prose blockquote p { margin: 0; }
+.byline { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; color: var(--text-2); font-size: 14px; margin: 12px 0 24px; }
+.article-header img { border-radius: var(--r-lg); width: 100%; height: auto; margin: 20px 0; }
+.article-header .article { margin-top: 20px; }
+.hero-art img { width: 100%; height: auto; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin: 0; }
+.grid-2 { display: grid; gap: 16px; }
+@media (min-width: 768px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.site-footer .cols { display: grid; gap: 20px; }
+@media (min-width: 768px) { .site-footer .cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+.site-footer h3 { font-size: 15px; margin-bottom: 8px; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

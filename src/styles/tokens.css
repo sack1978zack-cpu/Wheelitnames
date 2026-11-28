@@ -1,0 +1,70 @@
+:root {
+  --bg-base: #0A0E1F;
+  --bg-deep: #141A3D;
+  --text-1: #F5F7FF;
+  --text-2: rgba(245,247,255,0.70);
+  --text-3: rgba(245,247,255,0.52);
+  --accent-azure: #4F7CFF;
+  --accent-violet: #7B5CFF;
+  --accent-orchid: #E55CC4;
+  --accent-amber: #FFB36B;
+  --success: #4FD1A5;
+  --danger: #FF6B7A;
+  --glass-tint: rgba(14,19,48,0.34);
+  --glass-edge: rgba(255,255,255,0.14);
+  --shadow-1: 0 1px 2px rgba(4,6,20,0.30), 0 8px 24px rgba(4,6,20,0.28);
+  --shadow-2: 0 2px 4px rgba(4,6,20,0.30), 0 14px 36px rgba(4,6,20,0.38);
+  --shadow-3: 0 4px 8px rgba(4,6,20,0.32), 0 24px 64px rgba(4,6,20,0.48);
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --ease-spring: cubic-bezier(.2,.9,.25,1);
+  --brand-gradient: linear-gradient(135deg, #4F7CFF 0%, #7B5CFF 52%, #E55CC4 100%);
+  --warm-gradient: linear-gradient(135deg, #FFB36B, #FF7A8A);
+  --focus-ring: 0 0 0 2px #fff, 0 0 0 4px var(--accent-azure);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg-base: #EEF1FF;
+  --bg-deep: #E1E6FF;
+  --text-1: #121735;
+  --text-2: rgba(18,23,53,0.68);
+  --text-3: rgba(18,23,53,0.52);
+  --accent-azure: #3D68F0;
+  --accent-violet: #6B49F0;
+  --accent-orchid: #D348B0;
+  --accent-amber: #F29A45;
+  --success: #1FAE82;
+  --danger: #E0485A;
+  --glass-tint: rgba(255,255,255,0.55);
+  --glass-edge: rgba(18,23,53,0.12);
+  --shadow-1: 0 1px 2px rgba(18,23,53,0.10), 0 8px 24px rgba(18,23,53,0.10);
+  --shadow-2: 0 2px 4px rgba(18,23,53,0.10), 0 14px 36px rgba(18,23,53,0.12);
+  --shadow-3: 0 4px 8px rgba(18,23,53,0.12), 0 24px 64px rgba(18,23,53,0.16);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg-base: #EEF1FF;
+    --bg-deep: #E1E6FF;
+    --text-1: #121735;
+    --text-2: rgba(18,23,53,0.68);
+    --text-3: rgba(18,23,53,0.52);
+    --accent-azure: #3D68F0;
+    --accent-violet: #6B49F0;
+    --accent-orchid: #D348B0;
+    --accent-amber: #F29A45;
+    --success: #1FAE82;
+    --danger: #E0485A;
+    --glass-tint: rgba(255,255,255,0.55);
+    --glass-edge: rgba(18,23,53,0.12);
+    --shadow-1: 0 1px 2px rgba(18,23,53,0.10), 0 8px 24px rgba(18,23,53,0.10);
+    --shadow-2: 0 2px 4px rgba(18,23,53,0.10), 0 14px 36px rgba(18,23,53,0.12);
+    --shadow-3: 0 4px 8px rgba(18,23,53,0.12), 0 24px 64px rgba(18,23,53,0.16);
+    color-scheme: light;
+  }
+}

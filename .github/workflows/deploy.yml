@@ -1,0 +1,192 @@
+name: Build, test and deploy
+
+on:
+  push:
+    branches: [main, 'arena/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and type check
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      # Resizing uses sharp rather than ImageMagick, so no system packages are needed.
+      - name: Build
+        run: node scripts/build-ci.mjs
+
+      - name: Post-deploy check script
+        run: node scripts/post-deploy-check.mjs --local
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist
+            dist/**
+            dist/.htaccess
+          include-hidden-files: true
+          retention-days: 7
+
+  # Real-browser smoke and accessibility checks. Kept separate from publishing so
+  # a browser-only failure is reported clearly instead of blocking the site.
+  browser:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke tests and accessibility checks
+        run: npx playwright test 2>&1 | tee playwright.log
+
+      - name: Repeat the failures on the run itself
+        if: failure()
+        run: |
+          # The HTML report is an artefact, and artefacts are not always
+          # retrievable, so the first failing lines are also printed here.
+          grep -E '^\s+[0-9]+\) |Error:|Expected|Received|locator|axe|violation' playwright.log | head -12 | while IFS= read -r line; do
+            echo "::error title=Browser check::${line}"
+          done
+          grep -A6 '^\s*1) ' playwright.log | head -14
+
+      - name: Keep the report when a check fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  # Publishes the built site to a branch Hostinger's Git deployment can read.
+  # Hostinger copies a branch into public_html without running a build, so the
+  # repository root (source code) is not servable on its own.
+  publish:
+    needs: build
+    # Only main publishes, so a working branch can never overwrite the live site.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Confirm the publishable files are present
+        run: |
+          # Artefacts have historically dropped dotfiles, so fall back to the
+          # copy of the rules that is tracked in the repository.
+          if [ ! -f dist/.htaccess ]; then
+            echo "dist/.htaccess was missing from the artefact, restoring it from public/"
+            cp public/.htaccess dist/.htaccess
+          fi
+          test -f dist/index.html || { echo "dist/index.html is missing"; exit 1; }
+          test -f dist/.htaccess || { echo "dist/.htaccess is missing"; exit 1; }
+          test -f dist/app/index.html || { echo "dist/app/index.html is missing"; exit 1; }
+          # File Manager hides dotfiles, so publish a visible copy of the rules
+          # as a reference when checking that .htaccess arrived intact.
+          cp dist/.htaccess dist/htaccess.txt
+          echo "Publishing $(find dist -type f | wc -l) files"
+
+      - name: Publish dist to the deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: deploy
+          force_orphan: true
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: 'Publish the built site'
+
+  deploy-ftp:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Restore .htaccess if the artefact dropped it
+        run: |
+          if [ ! -f dist/.htaccess ]; then
+            cp public/.htaccess dist/.htaccess
+            echo "Restored .htaccess from public/"
+          fi
+
+      - name: Check FTP settings are present
+        id: ftp
+        run: |
+          if [ -n "${{ secrets.FTP_HOST }}" ] && [ -n "${{ secrets.FTP_USERNAME }}" ] && [ -n "${{ secrets.FTP_PASSWORD }}" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "FTP secrets are not set, so the upload is skipped. The deploy branch is still published."
+          fi
+
+      - name: Upload to Hostinger over FTPS
+        if: steps.ftp.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: public_html/
+          exclude-globs: |
+            **/.git*
+            **/node_modules/**
+            **/*.map
+
+      - name: Post-deploy check
+        if: steps.ftp.outputs.ready == 'true'
+        run: node scripts/post-deploy-check.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL || 'https://wheelitnames.co.uk' }}
