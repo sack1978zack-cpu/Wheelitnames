@@ -25,10 +25,17 @@ async function boot() {
   document.body.innerHTML = '<div id="app"></div>';
   const root = document.getElementById('app')!;
   render(<App />, root);
-  await settle(120);
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (Array.from(root.querySelectorAll('button')).some((b) => b.textContent?.includes('Skip'))) break;
+    await settle(25);
+  }
   const skip = Array.from(root.querySelectorAll('button')).find((b) => b.textContent?.includes('Skip'));
   skip?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  await settle(140);
+  for (let attempt = 0; attempt < 40; attempt++) {
+    if (root.querySelector('.tabbar')) break;
+    await settle(25);
+  }
+  await settle(100);
   return root;
 }
 
