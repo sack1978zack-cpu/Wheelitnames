@@ -33,7 +33,7 @@ jobs:
         run: npm test
 
       - name: Build
-        run: npm run build
+        run: node scripts/build-ci.mjs
 
       - name: Post-deploy check script
         run: node scripts/post-deploy-check.mjs --local
