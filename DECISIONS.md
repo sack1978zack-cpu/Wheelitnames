@@ -176,8 +176,13 @@ conversation.
     suites are wired for CI and the equivalent checks are performed statically
     and in jsdom locally. This is called out in the completion summary rather
     than glossed over.
-50. **Thirty tests run in CI and locally**: the data layer, search and sort,
+50. **The wheel draws at most thirteen cards** around the selected one, so the
+    cost of a frame does not grow with the library. With 500 people only the
+    cards near the centre exist in the DOM, and the list view carries all 500
+    for anyone who prefers a plain list.
+51. **Thirty-one tests run in CI and locally**: the data layer, search and sort,
     export and import with a photo, the spaced repetition schedule, the app
     shell, four full journeys (practise, list view, archive, notes) and five
     accessibility structure checks (button names, form labels, dialog semantics,
-    listbox semantics, live regions).
+    listbox semantics, live regions) and the 500-person wheel against the full
+    list view.
