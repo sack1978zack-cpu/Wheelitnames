@@ -1,0 +1,9 @@
+# Netlify-style header file, kept as a mirror of .htaccess for static previews.
+/app/*
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/brand/*
+  Cache-Control: public, max-age=31536000, immutable
