@@ -34,14 +34,44 @@ if (existsSync(mark)) {
   sh('convert', [mark, '-resize', '48x48', join(dist, 'brand/favicon-48.png')]);
   sh('convert', [mark, '-resize', '192x192', join(dist, 'brand/icon-192.png')]);
   sh('convert', [mark, '-resize', '512x512', join(dist, 'brand/icon-512.png')]);
-  sh('convert', [mark, '-resize', '180x180', '-background', '#0A0E1F', '-alpha', 'remove', '-alpha', 'off',
-    join(dist, 'brand/apple-touch-icon.png')]);
+}
+if (existsSync(mark)) {
+  // The header uses the mark at 28px, so ship a small raster rather than a 1 MP file.
+  sh('convert', [mark, '-resize', '128x128', join(dist, 'brand/logo-mark-128.png')]);
+  sh('convert', [mark, '-resize', '128x128', '-quality', '90', join(dist, 'brand/logo-mark-128.webp')]);
 }
 if (existsSync(icon)) {
-  sh('convert', [icon, '-resize', '512x512', join(dist, 'brand/app-icon-512.png')]);
-  sh('convert', [icon, '-resize', '1024x1024', join(dist, 'brand/app-icon-1024.png')]);
-  sh('convert', [icon, '-resize', '512x512', join(dist, 'brand/app-icon-maskable-512.png')]);
+  sh('convert', [icon, '-resize', '512x512', '-strip', join(dist, 'brand/app-icon-512.png')]);
+  sh('convert', [icon, '-resize', '1024x1024', '-strip', join(dist, 'brand/app-icon-1024.png')]);
+  sh('convert', [join(brand, 'app-icon-maskable-512.png'), '-strip',
+    join(dist, 'brand/app-icon-maskable-512.png')]);
 }
+
+// 2b. Right-size raster art for the slot it is actually shown in. A 512px tab
+// icon in a 24px button and a 1 MB app icon behind a 180px touch link are both
+// wasted bytes on a phone.
+const tabDir = join(dist, 'brand/tabs');
+if (existsSync(tabDir)) {
+  for (const name of readdirSync(tabDir)) {
+    if (!name.endsWith('.png')) continue;
+    const src = join(tabDir, name);
+    sh('convert', [src, '-resize', '96x96', src]);
+  }
+}
+if (existsSync(join(dist, 'brand/app-icon-1024.png'))) {
+  sh('convert', [join(dist, 'brand/app-icon-1024.png'), '-resize', '512x512', '-strip',
+    join(dist, 'brand/apple-touch-icon.png')]);
+  sh('convert', [join(dist, 'brand/app-icon-1024.png'), '-resize', '1024x1024', '-strip',
+    join(dist, 'brand/app-icon-1024.png')]);
+}
+for (const name of ['empty-no-people', 'empty-no-results', 'empty-no-places', 'empty-caught-up']) {
+  const file = join(dist, `brand/${name}.png`);
+  if (existsSync(file)) sh('convert', [file, '-resize', '520x520', '-strip', file]);
+}
+const noise = join(dist, 'brand/noise.png');
+if (existsSync(noise)) sh('convert', [noise, '-strip', '-depth', '8', noise]);
+const og = join(dist, 'brand/og-image.png');
+if (existsSync(og)) sh('convert', [og, '-strip', '-quality', '88', og]);
 
 // 3. sitemap, robots and manifest.
 const urls = [

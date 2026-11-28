@@ -175,3 +175,53 @@
   .btn-primary, .btn-warm, .chip[aria-pressed="true"], .segmented button[aria-pressed="true"], .tabbar a[aria-current="page"] { background: Highlight; color: HighlightText; }
   .btn, .chip, .list-row, .glass { border: 1px solid CanvasText; }
 }
+
+/* A complete reduce-motion mode: no drift, no tilt, no springs. Only opacity. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover, .btn:active, .chip:hover { transform: none; }
+  .wheel-card { filter: none !important; }
+}
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+[data-reduce-motion="true"] .btn:hover,
+[data-reduce-motion="true"] .btn:active,
+[data-reduce-motion="true"] .chip:hover { transform: none; }
+
+/* Forced colours: solid surfaces, visible borders, no glass trickery. */
+@media (forced-colors: active) {
+  .btn, .chip, .switch, .tabbar a, .tabbar button, .list-row, .input, .select, .textarea {
+    border: 1px solid CanvasText !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+    backdrop-filter: none !important;
+  }
+  .btn-primary, .btn-warm, .btn-danger, .chip[aria-pressed="true"],
+  .segmented button[aria-pressed="true"], .tabbar a[aria-current="page"],
+  .tabbar button[aria-current="page"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight !important;
+  }
+  .switch::after { background: CanvasText; }
+  .avatar { background: Canvas !important; color: CanvasText !important; border: 1px solid CanvasText; }
+  img { forced-color-adjust: none; }
+  .consent-banner, .sheet, .dialog, .toast { background: Canvas !important; border: 2px solid CanvasText; }
+}
+
+/* 200% zoom and 320px width must stay usable. */
+@media (max-width: 340px) {
+  .wheel-cylinder { width: calc(100vw - 88px); }
+  .segmented button { padding: 6px 9px; font-size: 13px; }
+  .tabbar a, .tabbar button { min-width: 48px; padding: 6px 4px; font-size: 10px; }
+}

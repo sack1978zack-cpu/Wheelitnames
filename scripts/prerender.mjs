@@ -31,7 +31,7 @@ function header(active) {
   <div class="container">
     <div class="inner glass glass-2">
       <a href="/" class="wordmark" style="font-size:22px;text-decoration:none" aria-label="Wheel It Names home">
-        <img src="/brand/logo-mark-small.png" alt="" width="28" height="28" style="display:inline-block;vertical-align:-7px;margin-right:6px">Wheel It Names
+        <img src="/brand/logo-mark-128.png" alt="" width="28" height="28" decoding="async" style="display:inline-block;vertical-align:-7px;margin-right:6px">Wheel It Names
       </a>
       <nav aria-label="Main">
         ${links.map(([href, label]) => `<a href="${href}"${active === href ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
@@ -101,7 +101,7 @@ export function page({ slug, title, description, h1, body, active, jsonLd, image
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0A0E1F">
 <link rel="icon" href="/brand/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/brand/app-icon-1024.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">

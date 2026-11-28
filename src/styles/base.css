@@ -112,3 +112,7 @@ img { max-width: 100%; height: auto; display: block; }
 @media (forced-colors: active) {
   .wordmark { -webkit-text-fill-color: CanvasText; color: CanvasText; background: none; }
 }
+@media (prefers-color-scheme: light) {
+  body::after { opacity: 0.03; }
+}
+[data-theme="light"] body::after { opacity: 0.03; }

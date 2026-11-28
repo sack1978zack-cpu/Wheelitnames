@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/post-build.mjs && node scripts/audit.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/post-build.mjs && node scripts/prune-dist.mjs && node scripts/audit.mjs",
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
