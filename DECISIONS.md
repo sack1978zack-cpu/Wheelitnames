@@ -156,56 +156,66 @@ conversation.
     annotations**, because the job log and artefacts were not retrievable in
     this environment. The reason is now on the run itself.
 
+43. **`site.css` imports the design system rather than restating it.** The
+    content pages are plain HTML, so their stylesheet has to carry the tokens,
+    fonts, glass and components as well as the page-level rules. It once did
+    not, and every page shipped as unstyled text while the app, with its own
+    bundle, looked fine. The audit now fails the build if site.css loses the
+    tokens, fonts, glass or key layout rules, or falls below 8 KB.
+44. **Font URLs stay root-relative** by marking `/fonts` and `/brand` as
+    external in the esbuild step, so the already-published files are not
+    re-hashed into `assets/`.
+
 ## Content and imagery, as built
 
-43. **The twelve guides run 917 to 1,071 words each**, inside the 900 to 1,400
+45. **The twelve guides run 917 to 1,071 words each**, inside the 900 to 1,400
     range, with a table of contents over 1,000 words, a source line, two or
     three internal links and a "Try it in the app" panel.
-44. **Every illustration is either a model render matted to transparency or a
+46. **Every illustration is either a model render matted to transparency or a
     plate drawn by `scripts/plates.py`.** The split is recorded in
     `ASSET_LOG.md`, along with which are model renders and which are drawn, so
     the distinction is never blurred.
-45. **The plates use a real glass recipe in code**: a tinted body, two crossing
+47. **The plates use a real glass recipe in code**: a tinted body, two crossing
     refraction sweeps, a top sheen, a specular rim with an outer glow and a soft
     contact shadow, over a layered gradient field with film grain. Each is about
     20 to 25 KB as AVIF at 1600 px wide.
-46. **Empty states are transparent PNGs**, so the same artwork works on the dark
+48. **Empty states are transparent PNGs**, so the same artwork works on the dark
     and light app backgrounds without a halo.
-47. **The social card carries the wordmark in real Fredoka 600**, set with
+49. **The social card carries the wordmark in real Fredoka 600**, set with
     ImageMagick in the build rather than drawn by the image model.
 
 ## Shipping weight
 
-48. **The build prunes artwork the pages do not reference.** `public/` holds the
+50. **The build prunes artwork the pages do not reference.** `public/` holds the
     source renders, the icon sheets and the PNG masters; `scripts/prune-dist.mjs`
     deletes anything unreferenced from `dist/` before the audit runs. This took
     the deploy from 37 MB to 2.8 MB without losing a single referenced file.
-49. **Raster art is right-sized for its slot at build time**: tab icons at 96 px
+51. **Raster art is right-sized for its slot at build time**: tab icons at 96 px
     for a 24 px button, a 512 px touch icon, onboarding plates at 768 px wide,
     a 128 px header mark.
-50. **The service worker learns the hashed bundle names during the build**, so a
+52. **The service worker learns the hashed bundle names during the build**, so a
     first visit really can be served offline. A static shell list would have
     broken on every deploy.
 
 ## Testing
 
-51. **Vitest covers the data layer, search, sort, export, import and the spaced
+53. **Vitest covers the data layer, search, sort, export, import and the spaced
     repetition logic**, including a full JSON round-trip with a photo.
-52. **A jsdom test renders the real Preact app**, walks onboarding, adds a person
+54. **A jsdom test renders the real Preact app**, walks onboarding, adds a person
     with only a name, and asserts the tab bar and the no-emoji rule.
-53. **Playwright covers the user journeys in a real browser** (add, search, wheel
+55. **Playwright covers the user journeys in a real browser** (add, search, wheel
     keyboard control, list view, export and import, offline shell) and runs axe
     against every page and the app shell at WCAG 2.2 AA.
-54. **Verify in the sandbox where possible.** Chromium cannot be
+56. **Verify in the sandbox where possible.** Chromium cannot be
     downloaded in the build environment used here, so the Playwright and axe
     suites are wired for CI and the equivalent checks are performed statically
     and in jsdom locally. This is called out in the completion summary rather
     than glossed over.
-55. **The wheel draws at most thirteen cards** around the selected one, so the
+57. **The wheel draws at most thirteen cards** around the selected one, so the
     cost of a frame does not grow with the library. With 500 people only the
     cards near the centre exist in the DOM, and the list view carries all 500
     for anyone who prefers a plain list.
-56. **Thirty-one tests run in CI and locally**: the data layer, search and sort,
+58. **Thirty-one tests run in CI and locally**: the data layer, search and sort,
     export and import with a photo, the spaced repetition schedule, the app
     shell, four full journeys (practise, list view, archive, notes) and five
     accessibility structure checks (button names, form labels, dialog semantics,
