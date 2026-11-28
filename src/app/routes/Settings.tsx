@@ -1,5 +1,5 @@
 import { h } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { config } from '../../config';
 import { deleteAllData, getAllPeople, type Person, type Settings } from '../../lib/db';
 import { exportCsv, exportJson, download, importJson } from '../../lib/export';
@@ -29,6 +29,25 @@ export function SettingsScreen({
   const [importError, setImportError] = useState('');
   const [gratitude, setGratitude] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
+  const [storage, setStorage] = useState({ people: 0, notes: 0, photos: 0, persisted: false });
+
+  useEffect(() => {
+    (async () => {
+      const list = await getAllPeople(true);
+      let persisted = false;
+      try {
+        persisted = (await navigator.storage?.persisted?.()) ?? false;
+      } catch {
+        persisted = false;
+      }
+      setStorage({
+        people: list.length,
+        notes: list.reduce((total, p) => total + p.notes.length, 0),
+        photos: list.filter((p) => p.photo).length,
+        persisted,
+      });
+    })();
+  }, [people.length]);
 
   async function doExportJson() {
     const list = await getAllPeople(true);
@@ -96,6 +115,40 @@ export function SettingsScreen({
         </div>
       </section>
 
+      <section class="glass glass-1" style={{ padding: 20, marginBottom: 16 }} aria-labelledby="set-groups">
+        <h2 id="set-groups" style={{ fontSize: 20, marginBottom: 8 }}>Groups</h2>
+        <p class="small">Groups help you find people later. Removing a group leaves the people in it untouched.</p>
+        <ul style={{ listStyle: 'none', padding: 0, display: 'flex', gap: 6, flexWrap: 'wrap', margin: '0 0 12px' }}>
+          {settings.groups.map((g) => (
+            <li key={g} className="chip" style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
+              {g}
+              <button
+                type="button"
+                aria-label={`Remove the ${g} group`}
+                onClick={() => onSettings({ groups: settings.groups.filter((x) => x !== g) })}
+                style={{ border: 0, background: 'transparent', color: 'inherit', cursor: 'pointer', minWidth: 24, minHeight: 24, padding: 0 }}
+              >
+                <img src="/brand/actions/close.png" alt="" width="14" height="14" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const input = (e.target as HTMLFormElement).elements.namedItem('newgroup') as HTMLInputElement;
+            const value = input.value.trim().slice(0, 40);
+            if (value && !settings.groups.includes(value)) onSettings({ groups: [...settings.groups, value] });
+            input.value = '';
+          }}
+          style={{ display: 'flex', gap: 8 }}
+        >
+          <label for="newgroup" class="sr-only">New group name</label>
+          <input id="newgroup" name="newgroup" class="input" placeholder="Add a group" maxLength={40} />
+          <button class="btn btn-secondary" type="submit">Add</button>
+        </form>
+      </section>
+
       <section class="glass glass-1" style={{ padding: 20, marginBottom: 16 }} aria-labelledby="set-backup">
         <h2 id="set-backup" style={{ fontSize: 20, marginBottom: 8 }}>Backup</h2>
         <p class="small">{people.length} {people.length === 1 ? 'person' : 'people'} on this device. {settings.lastBackupAt ? `Last backup ${new Date(settings.lastBackupAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}.` : 'You have not backed up yet.'}</p>
@@ -119,6 +172,16 @@ export function SettingsScreen({
           </p>
         )}
         <p class="small">On iPhone or iPad: tap Share, then Add to Home Screen. On Android: open the browser menu, then Install app or Add to Home screen. On a computer: look for the install icon in the address bar.</p>
+      </section>
+
+      <section class="glass glass-1" style={{ padding: 20, marginBottom: 16 }} aria-labelledby="set-usage">
+        <h2 id="set-usage" style={{ fontSize: 20, marginBottom: 8 }}>This device</h2>
+        <p class="small">{storage.people} {storage.people === 1 ? 'person' : 'people'}, {storage.notes} {storage.notes === 1 ? 'note' : 'notes'} and {storage.photos} {storage.photos === 1 ? 'photo' : 'photos'} stored here.</p>
+        <p class="small">
+          {storage.persisted
+            ? 'The browser has agreed to keep this data unless you delete it.'
+            : 'The browser has not confirmed permanent storage. Export a backup now and then, and avoid clearing site data.'}
+        </p>
       </section>
 
       <section class="glass glass-1" style={{ padding: 20, marginBottom: 16 }} aria-labelledby="set-privacy">

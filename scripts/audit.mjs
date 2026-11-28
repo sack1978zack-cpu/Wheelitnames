@@ -88,6 +88,14 @@ for (const f of pages) {
   }
 }
 
+// --- App bundle asset references -------------------------------------------
+for (const f of files.filter((f) => f.endsWith('.js'))) {
+  const text = readFileSync(f, 'utf8');
+  for (const m of text.matchAll(/\/brand\/[A-Za-z0-9._\-/]+\.(?:png|avif|webp|svg)/g)) {
+    if (!existsSync(join(dist, m[0]))) problems.push(`${relative(root, f)} references missing brand file ${m[0]}`);
+  }
+}
+
 // --- Third-party requests ---------------------------------------------------
 for (const f of files.filter((f) => f.endsWith('.js'))) {
   const text = readFileSync(f, 'utf8');

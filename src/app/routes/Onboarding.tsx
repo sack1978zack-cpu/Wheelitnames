@@ -3,17 +3,17 @@ import { useState } from 'preact/hooks';
 
 const SCREENS = [
   {
-    image: '/brand/onboarding-1.svg',
+    image: '/brand/onboarding-1.avif',
     title: 'Meet someone',
     body: 'A name, a place and one small detail. That is all it takes to remember them later.',
   },
   {
-    image: '/brand/onboarding-2.svg',
+    image: '/brand/onboarding-2.avif',
     title: 'Note it in seconds',
     body: 'Press Add, type the name, tap Save. You can add the rest whenever you like.',
   },
   {
-    image: '/brand/onboarding-3.svg',
+    image: '/brand/onboarding-3.avif',
     title: 'Find them later',
     body: 'Spin the wheel, search by anything you remember, or practise names for a minute.',
   },

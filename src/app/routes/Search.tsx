@@ -64,7 +64,7 @@ export function SearchScreen({ people, onOpen }: { people: Person[]; onOpen: (id
       {view === 'people' ? (
         results.length === 0 ? (
           <EmptyState
-            image="/brand/empty-no-results.svg"
+            image="/brand/empty-no-results.png"
             title="Nothing matches yet"
             body="Try fewer words, or a different place."
           />
@@ -89,7 +89,7 @@ export function SearchScreen({ people, onOpen }: { people: Person[]; onOpen: (id
         )
       ) : placeCounts.length === 0 ? (
         <EmptyState
-          image="/brand/empty-no-places.svg"
+          image="/brand/empty-no-places.png"
           title="No places yet"
           body="When you add someone, note where you met them. They will gather here."
         />

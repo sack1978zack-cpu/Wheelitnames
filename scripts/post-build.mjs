@@ -70,6 +70,10 @@ for (const name of ['empty-no-people', 'empty-no-results', 'empty-no-places', 'e
 }
 const noise = join(dist, 'brand/noise.png');
 if (existsSync(noise)) sh('convert', [noise, '-strip', '-depth', '8', noise]);
+for (const name of ['onboarding-1', 'onboarding-2', 'onboarding-3']) {
+  const src = join(dist, `brand/${name}.avif`);
+  if (existsSync(src)) sh('convert', [src, '-resize', '768x', '-quality', '78', src]);
+}
 const og = join(dist, 'brand/og-image.png');
 if (existsSync(og)) sh('convert', [og, '-strip', '-quality', '88', og]);
 
