@@ -74,7 +74,17 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Smoke tests and accessibility checks
-        run: npx playwright test
+        run: npx playwright test 2>&1 | tee playwright.log
+
+      - name: Repeat the failures on the run itself
+        if: failure()
+        run: |
+          # The HTML report is an artefact, and artefacts are not always
+          # retrievable, so the first failing lines are also printed here.
+          grep -E '^\s+[0-9]+\) |Error:|Expected|Received|locator|axe|violation' playwright.log | head -12 | while IFS= read -r line; do
+            echo "::error title=Browser check::${line}"
+          done
+          grep -A6 '^\s*1) ' playwright.log | head -14
 
       - name: Keep the report when a check fails
         if: failure()
