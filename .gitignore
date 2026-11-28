@@ -5,3 +5,15 @@ dist/
 .DS_Store
 playwright-report/
 test-results/
+
+# Source masters for the illustration pipeline. The shipped AVIF/WebP/PNG
+# derivatives in public/brand are committed; these large intermediates can be
+# regenerated with `python3 scripts/plates.py`.
+public/brand/hero.png
+public/brand/hero-1x1.png
+public/brand/onboarding-1.png
+public/brand/onboarding-2.png
+public/brand/onboarding-3.png
+public/brand/guide-*.png
+public/brand/bg-dark.png
+public/brand/bg-light.png
