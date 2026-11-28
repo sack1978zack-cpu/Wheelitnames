@@ -73,6 +73,22 @@ if (existsSync(noise)) sh('convert', [noise, '-strip', '-depth', '8', noise]);
 const og = join(dist, 'brand/og-image.png');
 if (existsSync(og)) sh('convert', [og, '-strip', '-quality', '88', og]);
 
+// 2c. Teach the service worker the exact hashed bundle and stylesheet this
+// build produced, so a first visit can be served offline later. The filenames
+// change on every build, so this has to be done here rather than in public/.
+const appHtml = join(dist, 'app/index.html');
+const swFile = join(dist, 'sw.js');
+if (existsSync(appHtml) && existsSync(swFile)) {
+  const html = readFileSync(appHtml, 'utf8');
+  const bundle = /src="(\/assets\/main-[^"]+\.js)"/.exec(html)?.[1];
+  const styles = /href="(\/assets\/main-[^"]+\.css)"/.exec(html)?.[1];
+  if (bundle && styles) {
+    const sw = readFileSync(swFile, 'utf8');
+    const extra = `  '${styles}',\n  '${bundle}',\n`;
+    writeFileSync(swFile, sw.replace("const SHELL = [\n", `const SHELL = [\n${extra}`));
+  }
+}
+
 // 3. sitemap, robots and manifest.
 const urls = [
   ['/', '1.0', 'weekly'],

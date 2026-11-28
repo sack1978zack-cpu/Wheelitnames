@@ -38,7 +38,11 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(SHELL_CACHE)
+      // Add the shell one file at a time so a single 404 cannot fail the whole
+      // install, and fetch the app page with the hashed bundle it needs.
+      .then((cache) => Promise.allSettled(SHELL.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -79,7 +83,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CONTENT_CACHE).then((cache) => cache.put(request, copy));
         }
         return response;
-      }).catch(() => cached);
+      }).catch(() => cached || caches.match('/'));
       return cached || network;
     })
   );
