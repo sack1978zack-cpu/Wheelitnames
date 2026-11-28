@@ -102,6 +102,8 @@ jobs:
   # repository root (source code) is not servable on its own.
   publish:
     needs: build
+    # Only main publishes, so a working branch can never overwrite the live site.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
