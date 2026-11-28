@@ -8,6 +8,7 @@
  *  - writes sitemap.xml, robots.txt and a build report
  */
 import { execFileSync } from 'node:child_process';
+import sharp from 'sharp';
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,20 @@ function sh(cmd, args) {
   execFileSync(cmd, args, { stdio: 'inherit' });
 }
 
+// Resizing and re-encoding goes through sharp, which runs on any machine the
+// build runs on. ImageMagick was an extra system package that CI did not have.
+async function resize(input, output, width, options = {}) {
+  let image = sharp(input).resize({ width, withoutEnlargement: true });
+  if (options.strip) image = image.withMetadata({});
+  if (options.webp) {
+    await image.webp({ quality: options.quality ?? 90 }).toFile(output);
+  } else if (options.avif) {
+    await image.avif({ quality: options.quality ?? 78 }).toFile(output);
+  } else {
+    await image.png({ compressionLevel: 9, palette: false }).toFile(output);
+  }
+}
+
 // 1. Content pages and site assets (after Vite, so emptyOutDir cannot sweep them away).
 sh('node', [join(root, 'scripts/prerender.mjs')]);
 sh('node', [join(root, 'scripts/build-site.mjs')]);
@@ -30,21 +45,18 @@ mkdirSync(join(dist, 'brand'), { recursive: true });
 const icon = join(brand, 'app-icon-1024.png');
 const mark = join(brand, 'logo-mark-small.png');
 if (existsSync(mark)) {
-  sh('convert', [mark, '-resize', '32x32', join(dist, 'brand/favicon-32.png')]);
-  sh('convert', [mark, '-resize', '48x48', join(dist, 'brand/favicon-48.png')]);
-  sh('convert', [mark, '-resize', '192x192', join(dist, 'brand/icon-192.png')]);
-  sh('convert', [mark, '-resize', '512x512', join(dist, 'brand/icon-512.png')]);
-}
-if (existsSync(mark)) {
+  await resize(mark, join(dist, 'brand/favicon-32.png'), 32);
+  await resize(mark, join(dist, 'brand/favicon-48.png'), 48);
+  await resize(mark, join(dist, 'brand/icon-192.png'), 192);
+  await resize(mark, join(dist, 'brand/icon-512.png'), 512);
   // The header uses the mark at 28px, so ship a small raster rather than a 1 MP file.
-  sh('convert', [mark, '-resize', '128x128', join(dist, 'brand/logo-mark-128.png')]);
-  sh('convert', [mark, '-resize', '128x128', '-quality', '90', join(dist, 'brand/logo-mark-128.webp')]);
+  await resize(mark, join(dist, 'brand/logo-mark-128.png'), 128);
 }
 if (existsSync(icon)) {
-  sh('convert', [icon, '-resize', '512x512', '-strip', join(dist, 'brand/app-icon-512.png')]);
-  sh('convert', [icon, '-resize', '1024x1024', '-strip', join(dist, 'brand/app-icon-1024.png')]);
-  sh('convert', [join(brand, 'app-icon-maskable-512.png'), '-strip',
-    join(dist, 'brand/app-icon-maskable-512.png')]);
+  await resize(icon, join(dist, 'brand/app-icon-512.png'), 512);
+  cpSync(icon, join(dist, 'brand/app-icon-1024.png'));
+  cpSync(join(brand, 'app-icon-maskable-512.png'), join(dist, 'brand/app-icon-maskable-512.png'));
+  await resize(icon, join(dist, 'brand/apple-touch-icon.png'), 512);
 }
 
 // 2b. Right-size raster art for the slot it is actually shown in. A 512px tab
@@ -54,28 +66,26 @@ const tabDir = join(dist, 'brand/tabs');
 if (existsSync(tabDir)) {
   for (const name of readdirSync(tabDir)) {
     if (!name.endsWith('.png')) continue;
-    const src = join(tabDir, name);
-    sh('convert', [src, '-resize', '96x96', src]);
+    const file = join(tabDir, name);
+    const buffer = await sharp(file).resize({ width: 96 }).png({ compressionLevel: 9 }).toBuffer();
+    writeFileSync(file, buffer);
   }
-}
-if (existsSync(join(dist, 'brand/app-icon-1024.png'))) {
-  sh('convert', [join(dist, 'brand/app-icon-1024.png'), '-resize', '512x512', '-strip',
-    join(dist, 'brand/apple-touch-icon.png')]);
-  sh('convert', [join(dist, 'brand/app-icon-1024.png'), '-resize', '1024x1024', '-strip',
-    join(dist, 'brand/app-icon-1024.png')]);
 }
 for (const name of ['empty-no-people', 'empty-no-results', 'empty-no-places', 'empty-caught-up']) {
   const file = join(dist, `brand/${name}.png`);
-  if (existsSync(file)) sh('convert', [file, '-resize', '520x520', '-strip', file]);
+  if (existsSync(file)) {
+    const buffer = await sharp(file).resize({ width: 520 }).png({ compressionLevel: 9 }).toBuffer();
+    writeFileSync(file, buffer);
+  }
 }
-const noise = join(dist, 'brand/noise.png');
-if (existsSync(noise)) sh('convert', [noise, '-strip', '-depth', '8', noise]);
 for (const name of ['onboarding-1', 'onboarding-2', 'onboarding-3']) {
-  const src = join(dist, `brand/${name}.avif`);
-  if (existsSync(src)) sh('convert', [src, '-resize', '768x', '-quality', '78', src]);
+  const file = join(dist, `brand/${name}.avif`);
+  if (existsSync(file)) {
+    // Keep the AVIF source: the app requests it by name.
+    const buffer = await sharp(file).resize({ width: 768 }).avif({ quality: 78 }).toBuffer();
+    writeFileSync(file, buffer);
+  }
 }
-const og = join(dist, 'brand/og-image.png');
-if (existsSync(og)) sh('convert', [og, '-strip', '-quality', '88', og]);
 
 // 2c. Teach the service worker the exact hashed bundle and stylesheet this
 // build produced, so a first visit can be served offline later. The filenames
