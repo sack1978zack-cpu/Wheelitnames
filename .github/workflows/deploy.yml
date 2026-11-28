@@ -33,30 +33,10 @@ jobs:
         run: npm test
 
       - name: Build
-        run: npm run build 2>&1 | tee build.log
-
-      - name: Write the build output to the run summary
-        if: always()
-        run: |
-          {
-            echo "Node: $(node -v) at $(command -v node)"
-            echo '```'
-            tail -40 build.log 2>/dev/null || echo "no build.log written"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: npm run build
 
       - name: Post-deploy check script
-        run: node scripts/post-deploy-check.mjs --local 2>&1 | tee check.log
-
-      - name: Write the local check output to the run summary
-        if: always()
-        run: |
-          {
-            echo '### Local check output'
-            echo '```'
-            tail -40 check.log 2>/dev/null || echo "no check.log written"
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        run: node scripts/post-deploy-check.mjs --local
 
       - name: Upload build
         uses: actions/upload-artifact@v4
