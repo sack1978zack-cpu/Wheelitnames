@@ -69,7 +69,35 @@ To turn on advertising:
 To turn on donations: set `donateUrl` in `src/config.ts`. The Support page and
 the export gratitude card come to life on their own.
 
-## Deployment: GitHub to Hostinger
+## Deploying to Hostinger
+
+There are two routes. Use either; they do not conflict.
+
+### Route A: Hostinger's own Git deployment (no FTP secrets)
+
+Hostinger's Git deployment copies a branch into `public_html` and runs no build,
+so the branch it points at must contain the **built site**, not the source code.
+The workflow therefore publishes `dist/` to a `deploy` branch on every push.
+`deploy` is generated output: never edit it by hand.
+
+1. Push to `main` (or run the workflow from the Actions tab) and wait for the
+   green tick. The `publish` job creates or updates the `deploy` branch.
+2. In hPanel open Websites, Manage, Advanced, Git.
+3. Repository: `https://github.com/sack1978zack-cpu/Wheelitnames.git`
+   Branch: `deploy`
+   Directory: leave empty, so it deploys into `public_html`.
+4. Click Deploy. `public_html` must be empty for the first Git deployment, so
+   clear any leftover files from earlier uploads first.
+5. Optional: copy the webhook URL from Auto Deployment into the GitHub
+   repository settings under Webhooks, content type `application/json`, so a
+   push redeploys without pressing Deploy.
+
+If the site loads but is unstyled or 404s on `/app/`, the `.htaccess` file did
+not arrive. File Manager hides dotfiles by default: use Show hidden files and
+confirm `.htaccess` sits directly in `public_html`. A `htaccess.txt` copy is
+published alongside it in the deploy branch for reference.
+
+### Route B: GitHub Actions over FTPS
 
 Built by GitHub Actions on every push to `main`:
 
@@ -77,13 +105,18 @@ Built by GitHub Actions on every push to `main`:
 2. `npm run lint` (TypeScript)
 3. `npm test` (Vitest)
 4. `npm run build`
-5. Playwright smoke tests and axe checks
-6. `node scripts/post-deploy-check.mjs --local` against `dist/`
-7. Upload `dist/` to `public_html/` over FTPS with
+5. `node scripts/post-deploy-check.mjs --local` against `dist/`
+6. Upload `dist/` to `public_html/` over FTPS with
    `SamKirkland/FTP-Deploy-Action`
-8. `node scripts/post-deploy-check.mjs` against the live site
+7. `node scripts/post-deploy-check.mjs` against the live site
 
-### Repository secrets
+The browser checks run in a separate `browser` job so a Chromium problem is
+reported on its own and never blocks publishing.
+
+If the `FTP_HOST`, `FTP_USERNAME` and `FTP_PASSWORD` secrets are absent, this
+route is skipped with a message and the `deploy` branch is still published.
+
+### Repository secrets for Route B
 
 | Secret | Where to find it |
 | --- | --- |
@@ -94,27 +127,24 @@ Built by GitHub Actions on every push to `main`:
 Add them under Settings, Secrets and variables, Actions, New repository secret.
 Never commit them.
 
-### First-time Hostinger setup
+### Before the first deploy, either route
 
-1. In hPanel, open Websites, Manage, then Advanced, FTP Accounts and note or
-   create an FTP account with access to `public_html`.
-2. Confirm that the domain's document root is `public_html` (the default on
+1. Confirm that the domain's document root is `public_html` (the default on
    Hostinger shared hosting).
-3. Make sure SSL is active for the domain: hPanel, Security, SSL. The
+2. Make sure SSL is active for the domain: hPanel, Security, SSL. The
    `.htaccess` forces HTTPS, so an inactive certificate would break the site.
-4. Run the workflow once with the "Actions" tab, then Run workflow, to check the
-   secrets before relying on a push.
-5. The first deploy uploads everything; later deploys are incremental.
+3. Run the workflow once with the Actions tab, then Run workflow, to check
+   everything before relying on a push.
 
-`public/.htaccess` is copied into `dist/` by the build and uploads with it. It
-handles the redirects, the `/app/` single-page fallback, compression, caching,
-security headers and the 404 page.
+`public/.htaccess` is copied into `dist/` by the build. It handles the
+redirects, the `/app/` single-page fallback, compression, caching, security
+headers and the 404 page.
 
 ## Checks you can run
 
 ```bash
 npm run lint                     # TypeScript
-npm test                         # 21 unit and render tests
+npm test                         # 31 unit and render tests
 npm run e2e                      # Playwright + axe (needs a browser)
 node scripts/post-deploy-check.mjs --local
 node scripts/audit.mjs           # after a build

@@ -115,9 +115,11 @@ conversation.
 
 ## Deployment
 
-32. **GitHub Actions builds and tests, then deploys `dist/` to Hostinger over
-    FTPS** with `SamKirkland/FTP-Deploy-Action`. Secrets are `FTP_HOST`,
-    `FTP_USERNAME` and `FTP_PASSWORD`; nothing is committed.
+32. **GitHub Actions builds and tests, then deploys `dist/` to Hostinger**, by
+    two routes that do not conflict: an FTPS upload with
+    `SamKirkland/FTP-Deploy-Action` (secrets `FTP_HOST`, `FTP_USERNAME`,
+    `FTP_PASSWORD`, nothing committed) and the generated `deploy` branch
+    described below.
 33. **`.htaccess` carries the redirects, SPA fallback, compression, caching,
     security headers and a strict CSP** for HTML. The CSP allows own files only;
     the ad and consent origins are commented as the single place to widen it.
@@ -130,57 +132,71 @@ conversation.
     heading structure, emoji, radius cap, contrast and local assets without
     needing a browser, so the deploy cannot ship a page that fails those rules
     even if the browser tests are skipped.
+37. **The workflow publishes the built site to a `deploy` branch** as well as
+    uploading over FTPS. Hostinger's own Git deployment copies a branch into
+    `public_html` and runs no build, so a branch holding source code serves
+    nothing. `deploy` is generated output, rebuilt from empty on every push so
+    removed pages actually leave the server, and never edited by hand.
+38. **The FTP upload is optional.** If its three secrets are absent the upload
+    step reports that and skips, while the `deploy` branch still publishes. One
+    route failing does not stop the other.
+39. **Browser checks run in their own job**, after the build and before the
+    publish. A Chromium download problem is reported on its own rather than
+    leaving the site half deployed.
+40. **`scripts/publish-site.mjs` writes the copy outside the repository by
+    default** and refuses to finish without `index.html`, `.htaccess` and
+    `app/index.html`, the three files whose absence takes the whole site down.
 
 ## Content and imagery, as built
 
-37. **The twelve guides run 917 to 1,071 words each**, inside the 900 to 1,400
+41. **The twelve guides run 917 to 1,071 words each**, inside the 900 to 1,400
     range, with a table of contents over 1,000 words, a source line, two or
     three internal links and a "Try it in the app" panel.
-38. **Every illustration is either a model render matted to transparency or a
+42. **Every illustration is either a model render matted to transparency or a
     plate drawn by `scripts/plates.py`.** The split is recorded in
     `ASSET_LOG.md`, along with which are model renders and which are drawn, so
     the distinction is never blurred.
-39. **The plates use a real glass recipe in code**: a tinted body, two crossing
+43. **The plates use a real glass recipe in code**: a tinted body, two crossing
     refraction sweeps, a top sheen, a specular rim with an outer glow and a soft
     contact shadow, over a layered gradient field with film grain. Each is about
     20 to 25 KB as AVIF at 1600 px wide.
-40. **Empty states are transparent PNGs**, so the same artwork works on the dark
+44. **Empty states are transparent PNGs**, so the same artwork works on the dark
     and light app backgrounds without a halo.
-41. **The social card carries the wordmark in real Fredoka 600**, set with
+45. **The social card carries the wordmark in real Fredoka 600**, set with
     ImageMagick in the build rather than drawn by the image model.
 
 ## Shipping weight
 
-42. **The build prunes artwork the pages do not reference.** `public/` holds the
+46. **The build prunes artwork the pages do not reference.** `public/` holds the
     source renders, the icon sheets and the PNG masters; `scripts/prune-dist.mjs`
     deletes anything unreferenced from `dist/` before the audit runs. This took
     the deploy from 37 MB to 2.8 MB without losing a single referenced file.
-43. **Raster art is right-sized for its slot at build time**: tab icons at 96 px
+47. **Raster art is right-sized for its slot at build time**: tab icons at 96 px
     for a 24 px button, a 512 px touch icon, onboarding plates at 768 px wide,
     a 128 px header mark.
-44. **The service worker learns the hashed bundle names during the build**, so a
+48. **The service worker learns the hashed bundle names during the build**, so a
     first visit really can be served offline. A static shell list would have
     broken on every deploy.
 
 ## Testing
 
-45. **Vitest covers the data layer, search, sort, export, import and the spaced
+49. **Vitest covers the data layer, search, sort, export, import and the spaced
     repetition logic**, including a full JSON round-trip with a photo.
-46. **A jsdom test renders the real Preact app**, walks onboarding, adds a person
+50. **A jsdom test renders the real Preact app**, walks onboarding, adds a person
     with only a name, and asserts the tab bar and the no-emoji rule.
-47. **Playwright covers the user journeys in a real browser** (add, search, wheel
+51. **Playwright covers the user journeys in a real browser** (add, search, wheel
     keyboard control, list view, export and import, offline shell) and runs axe
     against every page and the app shell at WCAG 2.2 AA.
-48. **Verify in the sandbox where possible.** Chromium cannot be
+52. **Verify in the sandbox where possible.** Chromium cannot be
     downloaded in the build environment used here, so the Playwright and axe
     suites are wired for CI and the equivalent checks are performed statically
     and in jsdom locally. This is called out in the completion summary rather
     than glossed over.
-49. **The wheel draws at most thirteen cards** around the selected one, so the
+53. **The wheel draws at most thirteen cards** around the selected one, so the
     cost of a frame does not grow with the library. With 500 people only the
     cards near the centre exist in the DOM, and the list view carries all 500
     for anyone who prefers a plain list.
-50. **Thirty-one tests run in CI and locally**: the data layer, search and sort,
+54. **Thirty-one tests run in CI and locally**: the data layer, search and sort,
     export and import with a photo, the spaced repetition schedule, the app
     shell, four full journeys (practise, list view, archive, notes) and five
     accessibility structure checks (button names, form labels, dialog semantics,
